@@ -1,0 +1,2029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atibyan Tech Academy DMS</title>
+<link rel="icon" type="image/png" href="./favicon.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0D1117;--bg2:#161B22;--bg3:#21262D;--bg4:#30363D;
+  --border:#30363D;--border2:#484F58;
+  --text:#E6EDF3;--text2:#8B949E;--text3:#6E7681;
+  --accent:#27AE60;--accent2:#2ECC71;
+  --green:#3FB950;--blue:#58A6FF;--yellow:#D29922;--red:#F85149;
+  --purple:#BC8CFF;--teal:#39D3BB;--pink:#F778BA;
+}
+body{background:var(--bg);color:var(--text);min-height:100vh;font-family:'Segoe UI',system-ui,sans-serif}
+input,select,textarea,button{font-family:inherit}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.ani{animation:up .25s ease}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:6px}
+.sp2{width:36px;height:36px;border:3px solid var(--bg4);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite;margin:0 auto 14px}
+.wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.box{background:var(--bg2);border:1px solid var(--border2);border-radius:14px;width:100%;max-width:520px}
+.box-head{padding:28px;text-align:center;border-bottom:1px solid var(--border)}
+.logo{width:52px;height:52px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;margin-bottom:12px;overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:contain}
+.box-body{padding:28px}
+.step{display:flex;gap:14px;margin-bottom:22px;padding-bottom:22px;border-bottom:1px solid var(--border)}
+.step:last-child{border:none;margin:0;padding:0}
+.snum{width:28px;height:28px;min-width:28px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;margin-top:2px}
+.step h4{font-size:13.5px;font-weight:600;margin-bottom:6px}
+.step p{font-size:12.5px;color:var(--text3);line-height:1.65}
+.step code{background:var(--bg3);color:var(--blue);padding:1px 6px;border-radius:4px;font-size:11.5px}
+.step a{color:var(--accent);text-decoration:none}
+.finp{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:7px;padding:9px 12px;color:var(--text);font-size:13px;outline:none;transition:border-color .15s;margin-top:8px}
+.finp:focus{border-color:var(--accent)}
+.finp::placeholder{color:var(--text3)}
+.flbl{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;font-weight:500;margin-top:12px;display:block}
+.go-btn{width:100%;padding:12px;background:var(--accent);color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;margin-top:18px;transition:background .15s}
+.go-btn:hover{background:var(--accent2)}
+.go-btn:disabled{opacity:.5;cursor:not-allowed}
+.err-box{background:rgba(248,81,73,.1);border:1px solid rgba(248,81,73,.25);color:var(--red);font-size:12.5px;padding:10px 14px;border-radius:7px;margin-top:12px;line-height:1.6}
+.info-box{background:rgba(88,166,255,.08);border:1px solid rgba(88,166,255,.2);color:var(--blue);font-size:12px;padding:10px 14px;border-radius:7px;margin-top:12px;line-height:1.6}
+.auth-tabs{display:flex;border-bottom:1px solid var(--border)}
+.atab{flex:1;padding:12px;text-align:center;font-size:13.5px;cursor:pointer;color:var(--text3);border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .15s}
+.atab.on{color:var(--accent);border-bottom-color:var(--accent);font-weight:500}
+.abody{padding:24px 28px}
+.rg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.rc{padding:10px 8px;border:1px solid var(--border);border-radius:8px;text-align:center;cursor:pointer;transition:all .15s}
+.rc:hover{border-color:var(--border2)}
+.rc.on{border-color:var(--accent);background:rgba(39,174,96,.08)}
+.ri{font-size:20px;margin-bottom:4px}
+.rl{font-size:11px;color:var(--text2);font-weight:500}
+.frow{margin-bottom:13px}
+.flb{display:block;font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px;font-weight:500}
+.fi{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:7px;padding:9px 12px;color:var(--text);font-size:13.5px;outline:none;transition:border-color .15s}
+.fi:focus{border-color:var(--accent)}
+.fi::placeholder{color:var(--text3)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fbtn{width:100%;padding:11px;background:var(--accent);color:#fff;border:none;border-radius:7px;font-size:14px;font-weight:600;cursor:pointer;margin-top:4px;transition:background .15s}
+.fbtn:hover{background:var(--accent2)}
+.fbtn:disabled{opacity:.5;cursor:not-allowed}
+.aalt{text-align:center;font-size:12.5px;color:var(--text3);margin-top:14px}
+.aalt span{color:var(--accent);cursor:pointer}
+.merr{background:rgba(248,81,73,.1);border:1px solid rgba(248,81,73,.25);color:var(--red);font-size:12.5px;padding:8px 12px;border-radius:6px;margin-bottom:12px}
+.mok{background:rgba(63,185,80,.1);border:1px solid rgba(63,185,80,.25);color:var(--green);font-size:12.5px;padding:8px 12px;border-radius:6px;margin-bottom:12px}
+.app{display:flex;min-height:100vh}
+.sidebar{width:220px;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;position:fixed;top:0;left:0;height:100vh;z-index:100;transition:transform .3s;overflow-y:auto}
+.slogo{padding:14px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;flex-shrink:0}
+.sico{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
+.sico img{width:100%;height:100%;object-fit:contain}
+.sname{font-weight:700;font-size:12px}
+.ns{padding:10px 8px 3px;font-size:10px;color:var(--text3);letter-spacing:.8px;text-transform:uppercase;font-weight:500}
+.ni{display:flex;align-items:center;gap:9px;padding:7px 12px;margin:1px 6px;border-radius:6px;cursor:pointer;font-size:13px;color:var(--text2);transition:all .15s;position:relative}
+.ni:hover{background:var(--bg3);color:var(--text)}
+.ni.on{background:rgba(39,174,96,.12);color:var(--accent)}
+.ni.on::before{content:'';position:absolute;left:-6px;top:50%;transform:translateY(-50%);width:3px;height:14px;background:var(--accent);border-radius:0 2px 2px 0}
+.sbot{margin-top:auto;padding:10px 8px;border-top:1px solid var(--border);flex-shrink:0}
+.uc{display:flex;align-items:center;gap:9px;padding:8px 10px}
+.av{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:#fff;flex-shrink:0}
+.av-a{background:linear-gradient(135deg,var(--accent),var(--purple))}
+.av-i{background:linear-gradient(135deg,var(--blue),var(--teal))}
+.av-s{background:linear-gradient(135deg,var(--green),var(--teal))}
+.uname{font-size:12.5px;font-weight:500}
+.urole{font-size:10px;color:var(--text3)}
+.lout{display:flex;align-items:center;gap:8px;padding:7px 12px;margin:2px 6px;border-radius:6px;cursor:pointer;font-size:12.5px;color:var(--red);transition:all .15s}
+.lout:hover{background:rgba(248,81,73,.08)}
+.rsetlink{font-size:10px;color:var(--text3);padding:4px 12px;cursor:pointer;text-decoration:underline;margin:2px 6px;display:block}
+.main{margin-left:220px;flex:1;display:flex;flex-direction:column}
+.topbar{background:var(--bg2);border-bottom:1px solid var(--border);padding:0 20px;height:50px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:50}
+.ptitle{font-weight:600;font-size:14.5px}
+.tbr{margin-left:auto;display:flex;align-items:center;gap:6px}
+.btn{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:6px;font-size:13px;font-weight:500;cursor:pointer;border:none;transition:all .15s}
+.btn-p{background:var(--accent);color:#fff}.btn-p:hover{background:var(--accent2)}
+.btn-g{background:transparent;color:var(--text2);border:1px solid var(--border2)}.btn-g:hover{background:var(--bg3);color:var(--text)}
+.btn-d{background:rgba(248,81,73,.1);color:var(--red);border:1px solid rgba(248,81,73,.25)}
+.btn-sm{padding:4px 10px;font-size:12px}
+.hbg{display:none;background:none;border:none;color:var(--text2);cursor:pointer;font-size:20px}
+@media(max-width:768px){.hbg{display:flex}.sidebar{transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.g2{grid-template-columns:1fr}}
+.content{padding:20px;flex:1}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
+.sc{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:14px;position:relative;overflow:hidden}
+.sc::after{content:'';position:absolute;top:0;right:0;width:3px;height:100%}
+.c-or::after{background:var(--accent)}.c-gr::after{background:var(--green)}.c-bl::after{background:var(--blue)}.c-pu::after{background:var(--purple)}.c-re::after{background:var(--red)}.c-ye::after{background:var(--yellow)}
+.sl{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.6px;font-weight:500;margin-bottom:6px}
+.sv{font-weight:700;font-size:24px;line-height:1}
+.ss{font-size:11px;color:var(--text3);margin-top:3px}
+.tw{background:var(--bg2);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:16px}
+.th{padding:12px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.th h3{font-size:13.5px;font-weight:600;flex:1;margin:0}
+.sb2{background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:5px 10px;color:var(--text);font-size:12.5px;outline:none;width:160px}
+.sb2::placeholder{color:var(--text3)}
+.fsel{background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:5px 8px;color:var(--text2);font-size:12.5px;outline:none;cursor:pointer}
+table{width:100%;border-collapse:collapse}
+th{padding:9px 18px;text-align:left;font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.6px;font-weight:500;border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:11px 18px;font-size:13px;color:var(--text2);border-bottom:1px solid rgba(48,54,61,.5)}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--bg3)}
+.tdm{color:var(--text);font-weight:500}
+.badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:500;white-space:nowrap}
+.bg{background:rgba(63,185,80,.12);color:var(--green)}.bb{background:rgba(88,166,255,.12);color:var(--blue)}.bo{background:rgba(39,174,96,.12);color:var(--accent2)}.br{background:rgba(248,81,73,.12);color:var(--red)}.by{background:rgba(210,153,34,.12);color:var(--yellow)}.bt{background:rgba(57,211,187,.12);color:var(--teal)}.bp{background:rgba(188,140,255,.12);color:var(--purple)}.bgr{background:var(--bg3);color:var(--text3)}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:16px;transition:border-color .15s}
+.card:hover{border-color:var(--border2)}
+.ct{font-weight:600;font-size:13.5px;margin-bottom:4px}
+.mr{display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:5px}
+.ml{color:var(--text3)}.mv{color:var(--text2);font-weight:500}
+.pb{height:4px;background:var(--bg4);border-radius:2px;overflow:hidden;margin-top:6px}
+.pf{height:100%;border-radius:2px;transition:width .3s}
+.pfg{background:var(--green)}.pfo{background:#D4A017}.pfb{background:var(--blue)}.pfr{background:var(--red)}
+.sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px}
+.st{font-weight:600;font-size:14.5px}
+.tc2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:900px){.tc2{grid-template-columns:1fr}}
+.ls{text-align:center;padding:60px 20px;color:var(--text3)}
+.empty{text-align:center;padding:40px;color:var(--text3);font-size:13px}
+.pc{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:16px}
+.rn{background:rgba(88,166,255,.08);border:1px solid rgba(88,166,255,.2);border-radius:8px;padding:12px;margin-bottom:16px;font-size:13px;color:var(--blue)}
+.tip{font-size:11px;color:var(--text3);padding:8px;background:var(--bg3);border-radius:6px;margin-top:8px}
+.ec-Salaries{background:rgba(39,174,96,.12);color:var(--accent2)}
+.ec-Utilities{background:rgba(88,166,255,.12);color:var(--blue)}
+.ec-Rent{background:rgba(188,140,255,.12);color:var(--purple)}
+.ec-Supplies{background:rgba(57,211,187,.12);color:var(--teal)}
+.ec-Maintenance{background:rgba(210,153,34,.12);color:var(--yellow)}
+.ec-Events{background:rgba(247,120,186,.12);color:var(--pink)}
+.ec-Technology{background:rgba(63,185,80,.12);color:var(--green)}
+.ec-Other{background:var(--bg3);color:var(--text3)}
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:200;display:flex;align-items:flex-start;justify-content:center;padding:40px 16px;overflow-y:auto}
+.mi{background:var(--bg2);border:1px solid var(--border2);border-radius:12px;width:100%;max-width:500px;animation:up .2s ease}
+.mh{padding:18px 22px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.mh h3{font-weight:600;font-size:14px;margin:0}
+.mcl{background:none;border:none;color:var(--text3);cursor:pointer;font-size:18px;line-height:1;padding:0 4px}
+.mcl:hover{color:var(--text)}
+.mbody{padding:18px 22px;max-height:65vh;overflow-y:auto}
+.mfoot{padding:14px 22px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px}
+</style>
+</head>
+<body>
+<div id="R"><div class="ls"><div class="sp2"></div>Starting…</div></div>
+<div id="MR"></div>
+<script>
+// STATE
+var _LOGO='data:image/png;base64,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';
+var sb,CU,CP,PAGE,AMODE='login',AROLE='admin',MSAVE,SOPEN=false;
+var ECATS=['Salaries','Utilities','Rent','Supplies','Maintenance','Events','Technology','Other'];
+var _FRESH=false,_OTP=null; // OTP login state
+
+// UTILS
+function G(id){return document.getElementById(id)}
+function H(id,h){var e=G(id);if(e)e.innerHTML=h}
+function fmt(n){return'\u20a6'+Math.round(n||0).toLocaleString()}
+function pct(a,b){return b?Math.round(a/b*100):0}
+function avg(o){var v=Object.values(o||{}).filter(function(x){return x>0});return v.length?Math.round(v.reduce(function(s,x){return s+x},0)/v.length):0}
+function role(){return(CP&&CP.role)||'student'}
+function isA(){return role()==='admin'}
+function isI(){return role()==='instructor'}
+function myPID(){return CP&&CP.program_id?parseInt(CP.program_id):null}
+async function getMyStudentIds(){
+  if(!isI())return null;
+  var e=(await sb.from('student_enrollments').select('student_id').eq('instructor_id',CU.id)).data||[];
+  return e.map(function(x){return x.student_id;});
+}
+function loading(id){H(id,'<div class="ls"><div class="sp2"></div>Loading…</div>')}
+function serr(id,m){H(id,'<div class="merr">'+m+'</div>')}
+function sok(id,m){H(id,'<div class="mok">'+m+'</div>')}
+function bdg(cls,txt){return'<span class="badge '+cls+'">'+txt+'</span>'}
+function ini2(n){return(n||'?').split(' ').map(function(x){return x[0]}).slice(0,2).join('')}
+function avEl(r,n,photo){if(photo)return'<img src="'+photo+'" style="width:26px;height:26px;border-radius:50%;object-fit:cover">';return'<div class="av av-'+(r||'s')[0]+'" style="width:26px;height:26px;font-size:10px">'+ini2(n)+'</div>'}
+function pbBar(paid,tot,cls){var p=pct(paid||0,tot||1);return'<div class="pb"><div class="pf '+(cls||'pfg')+'" style="width:'+p+'%"></div></div>'}
+function progBadge(p){if(!p)return'\u2014';return bdg('b'+((p.color||'b')[0]),p.code||'?')}
+var SCHED_OPTIONS=[
+  {value:'mw_10_2',label:'Mon/Wed 10am\u20132pm',short:'MW 10\u20132'},
+  {value:'tt_10_2',label:'Tue/Thu 10am\u20132pm',short:'TT 10\u20132'},
+  {value:'sat_10_2',label:'Sat 10am\u20132pm',short:'Sat 10\u20132'},
+  {value:'sun_12_4',label:'Sun 12pm\u20134pm',short:'Sun 12\u20134'}
+];
+function schedPickerHTML(id,selected){
+  var selArr=(selected||'').split(',').filter(function(v){return v;});
+  function isChk(v){return selArr.indexOf(v)>-1;}
+  return'<div class="frow"><label class="flb">Class Schedule <span style="font-size:10px;color:var(--accent)">Select all that apply</span></label>'+
+  '<div id="'+(id||'SCHED_WRAP')+'" style="display:flex;flex-direction:column;gap:4px;margin-top:6px">'+
+  '<div style="font-size:10px;color:var(--text2);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px">Weekdays</div>'+
+  SCHED_OPTIONS.filter(function(o){return o.value==='mw_10_2'||o.value==='tt_10_2';}).map(function(o){
+    var chk=isChk(o.value);
+    return'<label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;padding:6px 10px;background:var(--bg3);border-radius:6px;border:1px solid '+(chk?'var(--accent)':'var(--border)')+'"><input type="checkbox" class="'+id+'_sched_cb" value="'+o.value+'"'+(chk?' checked':'')+' style="accent-color:var(--accent);width:15px;height:15px"> '+o.label+'</label>';
+  }).join('')+
+  '<div style="font-size:10px;color:var(--text2);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin:6px 0 2px">Weekend</div>'+
+  SCHED_OPTIONS.filter(function(o){return o.value==='sat_10_2'||o.value==='sun_12_4';}).map(function(o){
+    var chk=isChk(o.value);
+    return'<label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;padding:6px 10px;background:var(--bg3);border-radius:6px;border:1px solid '+(chk?'var(--accent)':'var(--border)')+'"><input type="checkbox" class="'+id+'_sched_cb" value="'+o.value+'"'+(chk?' checked':'')+' style="accent-color:var(--accent);width:15px;height:15px"> '+o.label+'</label>';
+  }).join('')+
+  '</div></div>';
+}
+function getSchedVal(id){return Array.from(document.querySelectorAll('.'+id+'_sched_cb:checked')).map(function(cb){return cb.value;}).join(',');}
+function schedTextToValues(txt){
+  if(!txt)return'';var t=txt.toLowerCase(),vals=[];
+  if(t.indexOf('mon')>-1&&t.indexOf('wed')>-1)vals.push('mw_10_2');
+  if(t.indexOf('tue')>-1&&t.indexOf('thu')>-1)vals.push('tt_10_2');
+  if(t.indexOf('sat')>-1)vals.push('sat_10_2');
+  if(t.indexOf('sun')>-1)vals.push('sun_12_4');
+  return vals.join(',');
+}
+function schedLabel(val){if(!val)return'\u2014';return val.split(',').map(function(v){var m=SCHED_OPTIONS.filter(function(o){return o.value===v;});return m.length?m[0].label:v;}).join(', ');}
+function schedBadge(val){if(!val)return'\u2014';return val.split(',').map(function(v){var m=SCHED_OPTIONS.filter(function(o){return o.value===v;});if(!m.length)return'';var o=m[0];var isWeekend=o.value.indexOf('sat')===0||o.value.indexOf('sun')===0;return bdg(isWeekend?'bp':'bb',o.short);}).join(' ');}
+
+// LAZY LOADERS
+function loadSc(src,chk){return new Promise(function(res,rej){if(window[chk]){res();return;}var s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s);});}
+async function ensureJsPDF(){await loadSc('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js','jspdf');await loadSc('https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js','_jsat');window._jsat=1;}
+async function ensureH2C(){await loadSc('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js','html2canvas');}
+async function ensureEJS(){await loadSc('https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js','emailjs');}
+function parseCSV(txt){var lines=txt.replace(/\r\n/g,'\n').replace(/\r/g,'\n').split('\n').filter(function(l){return l.trim();});if(!lines.length)return[];var hdrs=lines[0].split(',').map(function(h){return h.replace(/^"|"$/g,'').trim().toLowerCase().replace(/\s+/g,'_');});return lines.slice(1).map(function(line){var vals=[],cur='',inq=false;for(var i=0;i<line.length;i++){var ch=line[i];if(ch==='"'){inq=!inq;}else if(ch===','&&!inq){vals.push(cur);cur='';}else{cur+=ch;}}vals.push(cur);var o={};hdrs.forEach(function(h,i){o[h]=(vals[i]||'').replace(/^"|"$/g,'').trim();});return o;});}
+
+// NOTIFICATION CONFIG — read from Supabase (accessible to all users, not just admin browser)
+async function getNotifCfg(){
+  try{
+    var r=await sb.from('app_settings').select('value').eq('key','notif_config').maybeSingle();
+    if(r.data&&r.data.value)return JSON.parse(r.data.value);
+  }catch(e){}
+  return JSON.parse(localStorage.getItem('_ata_notif')||'{}');
+}
+
+// PHOTO UTILITIES
+function resizePhoto(file,maxSz,cb){
+  var reader=new FileReader();
+  reader.onload=function(e){
+    var img=new Image();
+    img.onload=function(){
+      var w=img.width,h=img.height,s=maxSz||200;
+      if(w>h){h=Math.round(h*(s/w));w=s;}else{w=Math.round(w*(s/h));h=s;}
+      var c=document.createElement('canvas');c.width=w;c.height=h;
+      var ctx=c.getContext('2d');ctx.drawImage(img,0,0,w,h);
+      cb(c.toDataURL('image/jpeg',0.7));
+    };
+    img.src=e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+function triggerPhotoUpload(target,tid){
+  var inp=document.createElement('input');inp.type='file';inp.accept='image/*';
+  inp.onchange=function(){
+    if(!inp.files[0])return;
+    resizePhoto(inp.files[0],200,async function(dataUrl){
+      var r;
+      if(target==='student'&&isA()){
+        // Admin uploading for a student — write to students table (admin has permission)
+        r=await sb.from('students').update({photo_url:dataUrl}).eq('id',tid);
+      }else{
+        // User uploading own photo — always save to profiles table (users can update their own profile)
+        r=await sb.from('profiles').update({photo_url:dataUrl}).eq('id',CU.id);
+        if(CP)CP.photo_url=dataUrl;
+        // Also update students table if admin
+        if(target==='student'&&isA()){
+          await sb.from('students').update({photo_url:dataUrl}).eq('id',tid);
+        }
+      }
+      if(r&&r.error){alert('Error saving photo: '+r.error.message);return;}
+      // Refresh current view
+      if(PAGE==='myProfile'){await pMyProfile();}
+      else if(PAGE==='students'){navTo('students');}
+      else{closeMod();}
+      alert('Photo updated!');
+    });
+  };
+  inp.click();
+}
+function photoOrIni(url,ini,size,grad){
+  size=size||56;grad=grad||'#27AE60,#D4A017';
+  if(url)return'<img src="'+url+'" style="width:'+size+'px;height:'+size+'px;border-radius:8px;object-fit:cover;flex-shrink:0">';
+  return'<div style="width:'+size+'px;height:'+size+'px;background:linear-gradient(135deg,'+grad+');border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:'+(Math.round(size*0.35))+'px;font-weight:700;color:#fff;flex-shrink:0">'+ini+'</div>';
+}
+
+// BOOT
+var _URL='https://ukiarxqjqztwwbgoisqu.supabase.co';
+var _KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVraWFyeHFqcXp0d3diZ29pc3F1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMyOTU1NzIsImV4cCI6MjA4ODg3MTU3Mn0.Mma6g53Vd2nTmRahKS7rOdTsAO0XLU36lPKmhDDlsUI';
+
+function boot(){
+  loadLib(_URL,_KEY);
+}
+
+function renderSetup(){
+  G('R').innerHTML='<div class="wrap ani"><div class="box">'+
+  '<div class="box-head"><div class="logo"><img src="'+_LOGO+'" alt="Logo"></div><div style="font-size:18px;font-weight:700">Atibyan Tech Academy DMS</div><div style="font-size:11px;color:var(--text3);margin-top:4px;text-transform:uppercase;letter-spacing:.5px">Supabase Setup</div></div>'+
+  '<div class="box-body">'+
+  '<div class="step"><div class="snum">1</div><div><h4>Create Supabase project</h4><p>Go to <a href="https://supabase.com" target="_blank">supabase.com</a> \u2192 New project \u2192 name it <code>atibyan-dms</code>. Wait ~2 min to provision.</p></div></div>'+
+  '<div class="step"><div class="snum">2</div><div><h4>Run database schema</h4><p>In Supabase \u2192 <strong>SQL Editor</strong> \u2192 paste the full contents of <code>supabase_schema.sql</code> \u2192 click Run.</p></div></div>'+
+  '<div class="step"><div class="snum">3</div><div><h4>Enter your API keys</h4><p>Supabase \u2192 <strong>Settings \u2192 API</strong> \u2192 copy Project URL and anon/public key.</p>'+
+  '<label class="flbl" style="margin-top:12px">Project URL</label>'+
+  '<input class="finp" id="INP_URL" type="url" placeholder="https://xxxxxxxx.supabase.co">'+
+  '<label class="flbl">Anon / Public Key</label>'+
+  '<input class="finp" id="INP_KEY" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6Ikp...">'+
+  '<div id="SERR"></div>'+
+  '<button class="go-btn" id="GOBTN" onclick="saveKeys()">Connect &amp; Launch</button>'+
+  '<div class="info-box">Tip: disable email confirmation for easier testing:<br>Supabase \u2192 Authentication \u2192 Settings \u2192 turn off "Enable email confirmations"</div>'+
+  '</div></div></div></div></div>';
+}
+
+function saveKeys(){
+  var url=(G('INP_URL').value||'').trim();
+  var key=(G('INP_KEY').value||'').trim();
+  if(!url||!url.startsWith('http')){H('SERR','<div class="err-box">Enter a valid project URL (starts with https://)</div>');return}
+  if(!key||key.length<20){H('SERR','<div class="err-box">Enter a valid anon key.</div>');return}
+  localStorage.setItem('_ata_url',url);
+  localStorage.setItem('_ata_key',key);
+  G('GOBTN').innerHTML='<span class="spin"></span>Connecting\u2026';
+  G('GOBTN').disabled=true;
+  loadLib(url,key);
+}
+
+function loadLib(url,key){
+  var s=document.createElement('script');
+  s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';
+  s.onload=function(){initApp(url,key)};
+  s.onerror=function(){
+    var s2=document.createElement('script');
+    s2.src='https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.min.js';
+    s2.onload=function(){initApp(url,key)};
+    s2.onerror=function(){G('R').innerHTML='<div class="wrap"><div class="box"><div class="box-body"><div class="err-box"><strong>Could not load Supabase library.</strong><br>Check your internet connection and reload.</div><button class="go-btn" onclick="location.reload()">Retry</button></div></div></div>'};
+    document.head.appendChild(s2);
+  };
+  document.head.appendChild(s);
+}
+
+async function initApp(url,key){
+  try{
+    sb=supabase.createClient(url,key);
+    var t=await sb.from('programs').select('id').limit(1);
+    if(t.error){
+      var msg=t.error.message||'';
+      if(msg.indexOf('relation')>-1){showCfgErr('Schema not found. Run <code>supabase_schema.sql</code> in Supabase SQL Editor first, then reload the page.');}
+      else{showCfgErr('Connection error: '+msg+'<br><br><span onclick="resetCfg()" style="cursor:pointer;text-decoration:underline">Reset configuration</span>');}
+      return;
+    }
+    var ses=await sb.auth.getSession();
+    if(ses.data&&ses.data.session){CU=ses.data.session.user;await loadProf();renderApp();}
+    else{renderAuth();}
+    sb.auth.onAuthStateChange(async function(ev,session){
+      if(ev==='SIGNED_IN'&&session&&_FRESH){
+        _FRESH=false;CU=session.user;await loadProf();
+        if(role()==='student'){await doLoginOTP();}else{renderApp();}
+      }else if(ev==='SIGNED_OUT'){CU=null;CP=null;_OTP=null;renderAuth();}
+    });
+  }catch(e){showCfgErr('Failed: '+(e.message||e)+'<br><br><span onclick="resetCfg()" style="cursor:pointer;text-decoration:underline">Reset and try again</span>');}
+}
+
+function showCfgErr(msg){G('R').innerHTML='<div class="wrap"><div class="box"><div class="box-body"><div class="err-box" style="line-height:1.8">'+msg+'</div><button class="go-btn" onclick="resetCfg()">Reset Configuration</button></div></div></div>';}
+function resetCfg(){localStorage.removeItem('_ata_url');localStorage.removeItem('_ata_key');location.reload();}
+
+async function loadProf(){
+  var r=await sb.from('profiles').select('*').eq('id',CU.id).single();CP=r.data;
+  if(CP&&CP.role==='instructor'){
+    var progIds=CP.program_ids||(CP.program_id?[CP.program_id]:[]);
+    if(progIds.length){
+      var pr=await sb.from('programs').select('name,code,color').in('id',progIds);
+      if(pr.data&&pr.data.length){CP._programs=pr.data;CP._program=pr.data[0];}
+    }
+  }
+}
+
+// AUTH
+function renderAuth(){
+  G('R').innerHTML='<div class="wrap ani"><div class="box">'+
+  '<div class="box-head"><div class="logo"><img src="'+_LOGO+'" alt="Logo"></div><div style="font-size:17px;font-weight:700">Atibyan Tech Academy</div><div style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-top:2px">Data Management System</div></div>'+
+  '<div class="auth-tabs">'+
+  '<div class="atab '+(AMODE==='login'?'on':'')+'" onclick="setAMode(&quot;login&quot;)">Sign In</div>'+
+  '<div class="atab '+(AMODE==='register'?'on':'')+'" onclick="setAMode(&quot;register&quot;)">Register</div>'+
+  '</div>'+
+  '<div class="abody" id="ABODY">'+(AMODE==='login'?buildLogin():buildReg())+'</div>'+
+  '</div></div>';
+  if(AMODE==='register')fillProgDD('RPROG');
+}
+
+function buildLogin(){
+  return'<div id="AMSG"></div>'+
+  '<div class="frow"><label class="flb">Email</label><input class="fi" id="LE" type="email" placeholder="your@email.com"></div>'+
+  '<div class="frow"><label class="flb">Password</label><input class="fi" id="LP" type="password" placeholder="\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022" onkeydown="if(event.key===&quot;Enter&quot;)doLogin()"></div>'+
+  '<button class="fbtn" id="LBTN" onclick="doLogin()">Sign In</button>'+
+  '<div class="aalt">No account? <span onclick="setAMode(&quot;register&quot;)">Register here</span></div>'+
+  '<div style="margin-top:14px;padding:12px;background:var(--bg3);border-radius:8px;font-size:12px;color:var(--text3)"><strong style="color:var(--text2)">First time?</strong> Click Register to create your admin account first.</div>';
+}
+
+function buildReg(){
+  window._regPhoto=null;
+  return'<div id="AMSG"></div>'+
+  '<div class="frow" style="margin-bottom:14px"><label class="flb">Profile Picture</label>'+
+  '<div style="display:flex;align-items:center;gap:10px;margin-top:6px">'+
+  '<div id="REG_PHOTO" style="width:48px;height:48px;background:var(--bg4);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--text3);overflow:hidden">?</div>'+
+  '<button type="button" style="background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:6px 12px;border-radius:6px;font-size:12px;cursor:pointer" onclick="(function(){var inp=document.createElement(\'input\');inp.type=\'file\';inp.accept=\'image/*\';inp.onchange=function(){if(!inp.files[0])return;resizePhoto(inp.files[0],200,function(d){window._regPhoto=d;document.getElementById(\'REG_PHOTO\').innerHTML=\'<img src=\\\'\'+d+\'\\\' style=width:48px;height:48px;border-radius:50%;object-fit:cover>\';});};inp.click();})()" >Upload Photo</button>'+
+  '</div></div>'+
+  '<div class="g2"><div class="frow"><label class="flb">Full Name</label><input class="fi" id="RN" placeholder="Full name"></div><div class="frow"><label class="flb">Phone</label><input class="fi" id="RPH" placeholder="+234..."></div></div>'+
+  '<div class="frow"><label class="flb">Email</label><input class="fi" id="RE" type="email" placeholder="email@domain.com"></div>'+
+  '<div class="g2"><div class="frow"><label class="flb">Password</label><input class="fi" id="RP" type="password" placeholder="Min 6 chars"></div><div class="frow"><label class="flb">Confirm</label><input class="fi" id="RP2" type="password" placeholder="Repeat"></div></div>'+
+  '<div class="frow"><label class="flb">Programs / Classes <span style="font-size:10px;color:var(--accent)">Select all you want to enroll in</span></label>'+
+  '<div id="RPROG_WRAP" style="display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:6px;padding:10px;background:var(--bg3);border-radius:8px;min-height:44px">'+
+  '<span style="color:var(--text3);font-size:12px;grid-column:1/-1">Loading programs\u2026</span></div></div>'+
+  '<div class="frow"><label class="flb">Batch</label><input class="fi" id="RBATCH" placeholder="Batch 3"></div>'+
+  schedPickerHTML('REG_SCHED','')+
+  '<div class="frow"><label class="flb">Address</label><textarea class="fi" id="RADDR" rows="2" placeholder="Home address" style="resize:vertical"></textarea></div>'+
+  '<div style="font-size:11px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;margin:14px 0 4px;padding-top:10px;border-top:1px solid var(--border)">Guardian / Parent</div>'+
+  '<div class="frow"><label class="flb">Full Name</label><input class="fi" id="RGUARD" placeholder="Parent/Guardian name"></div>'+
+  '<div class="g2"><div class="frow"><label class="flb">Guardian Email <span style="font-size:9px;color:var(--text3);text-transform:none;letter-spacing:0">(Optional)</span></label><input class="fi" id="RGUARD_E" type="email" placeholder="guardian@email.com"></div><div class="frow"><label class="flb">Guardian Phone</label><input class="fi" id="RGUARD_P" placeholder="+234..."></div></div>'+
+  '<button class="fbtn" id="RBTN" onclick="doReg()">Create Account</button>'+
+  '<div class="aalt">Have an account? <span onclick="setAMode(&quot;login&quot;)">Sign in</span></div>';
+}
+
+async function fillProgDD(id){
+  if(id==='RPROG'){
+    var wrap=G('RPROG_WRAP');if(!wrap)return;
+    var r=await sb.from('programs').select('id,name').order('id');
+    if(r.data)wrap.innerHTML=r.data.map(function(p){return'<label style="display:flex;align-items:center;gap:7px;font-size:13px;cursor:pointer;padding:4px 0"><input type="checkbox" class="rprog-cb" value="'+p.id+'" style="accent-color:var(--accent);width:15px;height:15px"> '+p.name+'</label>';}).join('');
+    return;
+  }
+  var s=G(id);if(!s)return;
+  var r=await sb.from('programs').select('id,name').order('id');
+  if(r.data)s.innerHTML=r.data.map(function(p){return'<option value="'+p.id+'">'+p.name+'</option>'}).join('');
+}
+function setAMode(m){AMODE=m;renderAuth();if(m==='register')setTimeout(function(){fillProgDD('RPROG')},50);}
+function setARole(r){AROLE=r;renderAuth();}
+
+async function doLogin(){
+  var email=(G('LE').value||'').trim(),pass=G('LP').value||'';
+  if(!email||!pass){serr('AMSG','Please fill in all fields.');return}
+  G('LBTN').innerHTML='<span class="spin"></span>Signing in\u2026';G('LBTN').disabled=true;
+  _FRESH=true;
+  var r=await sb.auth.signInWithPassword({email:email,password:pass});
+  if(r.error){_FRESH=false;serr('AMSG',r.error.message==='Invalid login credentials'?'Incorrect email or password.':r.error.message);G('LBTN').textContent='Sign In';G('LBTN').disabled=false;}
+}
+
+async function doReg(){
+  var name=(G('RN').value||'').trim(),phone=(G('RPH').value||'').trim(),email=(G('RE').value||'').trim(),pass=G('RP').value||'',pass2=G('RP2').value||'';
+  var progIds=Array.from(document.querySelectorAll('.rprog-cb:checked')).map(function(cb){return parseInt(cb.value);});
+  var batch=(G('RBATCH')&&G('RBATCH').value||'').trim();
+  var address=(G('RADDR')&&G('RADDR').value||'').trim();
+  var guardian=(G('RGUARD')&&G('RGUARD').value||'').trim();
+  var guardian_email=(G('RGUARD_E')&&G('RGUARD_E').value||'').trim();
+  var guardian_phone=(G('RGUARD_P')&&G('RGUARD_P').value||'').trim();
+  var class_schedule=getSchedVal('REG_SCHED');
+  var photo=window._regPhoto||null;
+  // Validate all fields are filled
+  if(!photo){serr('AMSG','Please upload your profile picture.');return}
+  if(!name||!phone||!email||!pass){serr('AMSG','Please fill in all required fields (Name, Phone, Email, Password).');return}
+  if(pass.length<6){serr('AMSG','Password must be at least 6 characters.');return}
+  if(pass!==pass2){serr('AMSG','Passwords do not match.');return}
+  if(!progIds.length){serr('AMSG','Please select at least one program/class.');return}
+  if(!batch){serr('AMSG','Please enter your batch.');return}
+  if(!class_schedule){serr('AMSG','Please select your preferred class schedule.');return}
+  if(!address){serr('AMSG','Please enter your address.');return}
+  if(!guardian){serr('AMSG','Please enter guardian/parent name.');return}
+  if(!guardian_phone){serr('AMSG','Please enter guardian phone.');return}
+  // All public registrations are students — role can only be changed by admin in Supabase
+  var meta={name:name,phone:phone,role:'student',program_id:progIds[0],batch:batch,guardian:guardian};
+
+  // --- Email verification step ---
+  var cfg=await getNotifCfg();
+  var hasEml=!!(cfg.emailjs_key&&cfg.emailjs_service&&cfg.emailjs_template);
+  if(hasEml){
+    G('RBTN').innerHTML='<span class="spin"></span>Sending verification\u2026';G('RBTN').disabled=true;
+    var code=String(Math.floor(100000+Math.random()*900000));
+    try{
+      await ensureEJS();
+      await window.emailjs.send(cfg.emailjs_service,cfg.emailjs_template,{to_email:email,student_name:name,message:'Your Atibyan Tech Academy email verification code is: '+code+'\n\nEnter this code on the registration page to verify your email. This code expires in 10 minutes.'},cfg.emailjs_key);
+    }catch(e){
+      serr('AMSG','Could not send verification email. Please check your email address and try again.');
+      G('RBTN').textContent='Create Account';G('RBTN').disabled=false;return;
+    }
+    // Store pending registration data
+    window._pendingReg={name:name,phone:phone,email:email,pass:pass,meta:meta,progIds:progIds,batch:batch,address:address,guardian:guardian,guardian_email:guardian_email,guardian_phone:guardian_phone,class_schedule:class_schedule,photo:photo,code:code,expires:Date.now()+10*60*1000};
+    renderRegOTP(email);
+    return;
+  }
+  // No EmailJS configured — register without verification
+  await completeReg(name,phone,email,pass,meta,progIds,batch,address,guardian,guardian_email,guardian_phone,class_schedule,photo);
+}
+
+function renderRegOTP(email){
+  var masked=email.replace(/(.{2}).*(@.*)/,'$1\u2022\u2022\u2022$2');
+  G('R').innerHTML='<div class="wrap ani"><div class="box">'+
+    '<div class="box-head">'+
+    '<div class="logo" style="font-size:22px">&#x2709;&#xFE0F;</div>'+
+    '<div style="font-size:17px;font-weight:700;margin-top:4px">Verify Your Email</div>'+
+    '<div style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-top:2px">Registration Verification</div>'+
+    '</div>'+
+    '<div class="abody">'+
+    '<div class="info-box" style="margin-bottom:18px">A 6-digit verification code was sent to <strong>'+masked+'</strong>. Enter it below to complete your registration.</div>'+
+    '<div id="REGOTPMSG"></div>'+
+    '<div class="frow">'+
+    '<label class="flb">Verification Code</label>'+
+    '<input class="fi" id="REGOTP_INP" type="text" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="one-time-code" style="font-size:26px;letter-spacing:10px;text-align:center;padding:14px" onkeydown="if(event.key===\'Enter\')verifyRegOTP()">'+
+    '</div>'+
+    '<button class="fbtn" style="margin-top:14px" onclick="verifyRegOTP()">Verify &amp; Create Account</button>'+
+    '<div class="aalt" style="margin-top:14px"><span onclick="window._pendingReg=null;setAMode(\'register\')">\u2190 Back to Registration</span></div>'+
+    '</div></div></div>';
+  setTimeout(function(){var i=G('REGOTP_INP');if(i)i.focus();},150);
+}
+
+async function verifyRegOTP(){
+  var entered=(G('REGOTP_INP').value||'').trim();
+  var p=window._pendingReg;
+  if(!p){setAMode('register');return;}
+  if(Date.now()>p.expires){
+    H('REGOTPMSG','<div class="merr">Code expired. <span style="cursor:pointer;text-decoration:underline" onclick="window._pendingReg=null;setAMode(\'register\')">Go back</span> and try again.</div>');
+    return;
+  }
+  if(entered!==p.code){
+    H('REGOTPMSG','<div class="merr">Incorrect code. Please check your email and try again.</div>');
+    G('REGOTP_INP').value='';G('REGOTP_INP').focus();
+    return;
+  }
+  // Code is correct — proceed with actual signup
+  G('REGOTPMSG').innerHTML='<div style="text-align:center;padding:10px"><div class="sp2"></div><div style="font-size:12px;color:var(--text3)">Email verified! Creating your account\u2026</div></div>';
+  await completeReg(p.name,p.phone,p.email,p.pass,p.meta,p.progIds,p.batch,p.address,p.guardian,p.guardian_email,p.guardian_phone,p.class_schedule,p.photo);
+  window._pendingReg=null;
+}
+
+async function completeReg(name,phone,email,pass,meta,progIds,batch,address,guardian,guardian_email,guardian_phone,class_schedule,photo){
+  // progIds is now an array of program IDs; primary is progIds[0]
+  var primaryProgId=Array.isArray(progIds)?progIds[0]:progIds;
+  var allProgIds=Array.isArray(progIds)?progIds:[progIds];
+  async function createEnrollments(stuId){
+    // Create enrollment record for each selected program
+    var enrs=allProgIds.map(function(pid){return{student_id:stuId,program_id:pid};});
+    if(enrs.length)await sb.from('student_enrollments').insert(enrs);
+    // Auto-assign instructor if only one instructor exists per program
+    for(var i=0;i<allProgIds.length;i++){
+      var pid=allProgIds[i];
+      var instrs=(await sb.from('profiles').select('id').eq('role','instructor').eq('program_id',pid)).data||[];
+      if(instrs.length===1){
+        await sb.from('student_enrollments').update({instructor_id:instrs[0].id}).eq('student_id',stuId).eq('program_id',pid);
+      }
+    }
+  }
+  var r=await sb.auth.signUp({email:email,password:pass,options:{data:meta}});
+  if(r.error){
+    if(r.error.message&&r.error.message.toLowerCase().includes('already registered')){
+      var lr=await sb.auth.signInWithPassword({email:email,password:pass});
+      if(lr.error){
+        var msg='This email is already registered. Please sign in with your existing password, or contact admin to reset it.';
+        if(G('REGOTPMSG'))H('REGOTPMSG','<div class="merr">'+msg+'</div>');
+        else serr('AMSG',msg);
+        return;
+      }
+      var ex=await sb.from('students').select('id').eq('user_id',lr.data.user.id).maybeSingle();
+      if(ex.data){
+        await sb.auth.signOut();
+        var msg2='User already registered. Please sign in instead.';
+        if(G('REGOTPMSG'))H('REGOTPMSG','<div class="merr">'+msg2+'</div>');
+        else serr('AMSG',msg2);
+        return;
+      }
+      var stuIns={user_id:lr.data.user.id,name:name,email:email,phone:phone,program_id:primaryProgId,program_ids:allProgIds,batch:batch,address:address,guardian:guardian,guardian_email:guardian_email,guardian_phone:guardian_phone,class_schedule:class_schedule||null,status:'active',total_fee:0,paid:0};
+      if(photo)stuIns.photo_url=photo;
+      var ins2=await sb.from('students').insert(stuIns).select().single();
+      if(ins2.data)await createEnrollments(ins2.data.id);
+      await sb.from('profiles').update({name:name,phone:phone}).eq('id',lr.data.user.id);
+      if(photo)await sb.from('profiles').update({photo_url:photo}).eq('id',lr.data.user.id);
+      await sb.auth.signOut();
+      AMODE='login';renderAuth();
+      setTimeout(function(){sok('AMSG','&#x2705; Re-registration successful! You can now sign in.');},50);
+      return;
+    }
+    if(G('REGOTPMSG'))H('REGOTPMSG','<div class="merr">'+r.error.message+'</div>');
+    else serr('AMSG',r.error.message);
+    return;
+  }
+  if(r.data&&r.data.user){
+    var stuIns={user_id:r.data.user.id,name:name,email:email,phone:phone,program_id:primaryProgId,program_ids:allProgIds,batch:batch,address:address,guardian:guardian,guardian_email:guardian_email,guardian_phone:guardian_phone,class_schedule:class_schedule||null,status:'active',total_fee:0,paid:0};
+    if(photo)stuIns.photo_url=photo;
+    var ins=await sb.from('students').insert(stuIns).select().single();
+    if(ins.data)await createEnrollments(ins.data.id);
+    if(photo)await sb.from('profiles').update({photo_url:photo}).eq('id',r.data.user.id);
+  }
+  AMODE='login';renderAuth();
+  setTimeout(function(){sok('AMSG','&#x2705; Registration successful! You can now sign in.');},50);
+}
+
+async function logout(){await sb.auth.signOut();}
+
+// APP SHELL
+function renderApp(){
+  var r=role();PAGE=r==='student'?'myProfile':'dashboard';
+  var ini=(CP&&CP.name||'U').split(' ').map(function(n){return n[0]}).slice(0,2).join('');
+  G('R').innerHTML='<div class="app">'+
+  '<aside class="sidebar" id="SB">'+
+  '<div class="slogo"><div class="sico"><img src="'+_LOGO+'" alt="Logo"></div><div class="sname">Atibyan Tech DMS</div></div>'+
+  '<div id="NAV"></div>'+
+  '<div class="sbot">'+
+  '<div class="uc"><div class="av av-'+r[0]+'">'+ini+'</div><div><div class="uname">'+((CP&&CP.name||'User').split(' ')[0])+'</div><div class="urole">'+r.charAt(0).toUpperCase()+r.slice(1)+'</div></div></div>'+
+  '<div class="lout" onclick="logout()"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M6 3H3a1 1 0 00-1 1v8a1 1 0 001 1h3M10 11l3-3-3-3M13 8H6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Sign Out</div>'+
+  ''+
+  '</div></aside>'+
+  '<main class="main">'+
+  '<div class="topbar"><button class="hbg" onclick="toggleSB()">&#9776;</button><span class="ptitle" id="PT"></span><div class="tbr">'+
+  '<span class="badge '+(r==='admin'?'bo':r==='instructor'?'bb':'bg')+'" style="font-size:11px">'+r.toUpperCase()+'</span>'+
+  (r==='instructor'&&CP._programs&&CP._programs.length?'<span class="badge bg" style="font-size:11px;margin-left:4px">'+CP._programs.map(function(p){return p.name;}).join(' & ')+(CP.specialty?' · '+CP.specialty:'')+'</span>':'')+
+  (isA()?'<button class="btn btn-p btn-sm" id="TOPT" onclick="topAct()">+ Add Student</button>':'')+
+  '</div></div>'+
+  '<div class="content ani" id="CON"></div>'+
+  '</main></div>';
+  buildNav();navTo(PAGE);
+}
+
+var TITLES={dashboard:'Dashboard',students:'Students',programs:'Programs',attendance:'Attendance',progress:'Academic Progress',payments:'Payments',expenses:'Expenses',users:'User Management',reports:'Reports',myProfile:'My Profile',myProgress:'My Progress',myPayment:'My Payments'};
+var TOPTLBL={dashboard:'+ Add Student',students:'+ New Student',programs:'+ New Program',payments:'+ Payment',expenses:'+ Expense'};
+
+function buildNav(){
+  var r=role(),h='';
+  if(r==='admin'){h='<div class="ns">Overview</div>'+ni('dashboard')+'<div class="ns">Academic</div>'+ni('students')+ni('programs')+ni('attendance')+ni('progress')+'<div class="ns">Finance</div>'+ni('payments')+ni('expenses')+'<div class="ns">Admin</div>'+ni('users')+ni('reports')+'<div class="ni" onclick="mNotifyCfg()" style="cursor:pointer">&#x2699;&#xFE0F; Notification Settings</div>';}
+  else if(r==='instructor'){h='<div class="ns">Overview</div>'+ni('dashboard')+'<div class="ns">My Classes</div>'+ni('students')+ni('attendance')+ni('progress')+'<div class="ns">My Account</div>'+ni('myProfile');}
+  else{h='<div class="ns">My Account</div>'+ni('myProfile')+ni('myProgress')+ni('myPayment');}
+  H('NAV',h);
+}
+
+var SVGS={
+  dashboard:'<svg width="15" height="15" viewBox="0 0 16 16" fill="none"><rect x="1" y="1" width="6" height="6" rx="1.5" fill="currentColor"/><rect x="9" y="1" width="6" height="6" rx="1.5" fill="currentColor" opacity=".5"/><rect x="1" y="9" width="6" height="6" rx="1.5" fill="currentColor" opacity=".5"/></svg>',
+  students:'<svg width="15" height="15" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="5" r="3" fill="currentColor"/><path d="M2 13c0-2.8 2.7-5 6-5s6 2.2 6 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+  programs:'<svg width="15" height="15" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M5 6h6M5 9h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+  attendance:'<svg width="15" height="15" viewBox="0 0 16 16" fill="none"><rect x="2" y="3" width="12" height="11" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M5 1v4M11 1v4M2 7h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+  progress:'<svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M2 12L6 8l3 3 5-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  payments:'<svg width="15" height="15" viewBox="0 0 16 16" fill="none"><rect x="1" y="4" width="14" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M1 7h14" stroke="currentColor" stroke-width="1.5"/></svg>',
+  expenses:'<svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M8 1v14M3 5h7a2 2 0 010 4H5a2 2 0 000 4h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+  users:'<svg width="15" height="15" viewBox="0 0 16 16" fill="none"><circle cx="5" cy="5" r="2.5" fill="currentColor"/><path d="M1 13c0-2.2 1.8-4 4-4s4 1.8 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+  reports:'<svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3 2h7l3 3v9a1 1 0 01-1 1H3a1 1 0 01-1-1V3a1 1 0 011-1z" stroke="currentColor" stroke-width="1.5"/></svg>',
+  myProfile:'<svg width="15" height="15" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="5" r="3" fill="currentColor"/><path d="M2 13c0-2.8 2.7-5 6-5s6 2.2 6 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+  myProgress:'<svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M2 12L6 8l3 3 5-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  myPayment:'<svg width="15" height="15" viewBox="0 0 16 16" fill="none"><rect x="1" y="4" width="14" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M1 7h14" stroke="currentColor" stroke-width="1.5"/></svg>'
+};
+
+function ni(page){return'<div class="ni" id="ni-'+page+'" onclick="navTo(&quot;'+page+'&quot;)">'+SVGS[page]+(TITLES[page]||page)+'</div>';}
+
+function navTo(page){
+  PAGE=page;
+  document.querySelectorAll('.ni').forEach(function(n){n.classList.remove('on')});
+  var e=G('ni-'+page);if(e)e.classList.add('on');
+  H('PT',TITLES[page]||page);
+  var tb=G('TOPT');if(tb)tb.textContent=TOPTLBL[page]||'Action';
+  loading('CON');
+  var P={dashboard:pDash,students:pStudents,programs:pPrograms,attendance:pAtt,progress:pProgress,payments:pPayments,expenses:pExpenses,users:pUsers,reports:pReports,myProfile:pMyProfile,myProgress:pMyProgress,myPayment:pMyPayment};
+  var fn=P[page];if(fn)fn();else H('CON','<div class="empty">Not available for your role.</div>');
+  if(SOPEN)toggleSB();
+}
+
+function topAct(){var A={dashboard:mAddStudent,students:mAddStudent,programs:mAddProg,payments:mRecPay,expenses:mAddExp};var f=A[PAGE];if(f)f();}
+function toggleSB(){SOPEN=!SOPEN;G('SB').classList.toggle('open',SOPEN);}
+
+// PAGES
+async function pDash(){
+  var rs=await Promise.all([sb.from('students').select('*'),sb.from('payments').select('amount'),sb.from('expenses').select('amount'),sb.from('attendance').select('student_id,status').eq('date',new Date().toISOString().split('T')[0])]);
+  var stu=rs[0].data||[],exp=rs[2].data||[],att=rs[3].data||[];
+  if(isI()){
+    var myEnr=(await sb.from('student_enrollments').select('student_id').eq('instructor_id',CU.id)).data||[];
+    var myIds=myEnr.map(function(e){return e.student_id;});
+    var myS=stu.filter(function(s){return myIds.indexOf(s.id)>-1;});
+    var pre=att.filter(function(a){return myS.some(function(s){return s.id===a.student_id})&&a.status==='P'}).length;
+    var progName=CP._program?CP._program.name:'My Program';
+    var specLabel=CP.specialty?(' — '+CP.specialty):'';
+    H('CON',
+    '<div class="sg" style="grid-template-columns:repeat(3,1fr)">'+
+    '<div class="sc c-bl"><div class="sl">'+progName+specLabel+'</div><div class="sv">'+myS.length+' students</div></div>'+
+    '<div class="sc c-gr"><div class="sl">Present Today</div><div class="sv">'+pre+'</div><div class="ss">of '+myS.length+'</div></div>'+
+    '<div class="sc c-pu"><div class="sl">Absent Today</div><div class="sv">'+(myS.length-pre)+'</div></div>'+
+    '</div>'+
+    '<div class="tw"><div class="th"><h3>My Students</h3></div><table><thead><tr><th>#</th><th>Name</th><th>Email</th><th>Phone</th><th>Batch</th><th>Status</th></tr></thead><tbody>'+
+    myS.map(function(s,i){return'<tr><td style="color:var(--text3)">'+(i+1)+'</td><td class="tdm">'+s.name+'</td><td style="font-size:11px;color:var(--text3)">'+(s.email||'\u2014')+'</td><td style="font-size:11px">'+(s.phone||'\u2014')+'</td><td>'+(s.batch||'\u2014')+'</td><td>'+bdg(s.status==='active'?'bg':'br',s.status)+'</td></tr>'}).join('')+
+    '</tbody></table></div>'+
+    (!myS.length?'<div class="rn" style="margin-top:12px">No students found. Make sure students are assigned to you as their instructor.</div>':''));
+    return;
+  }
+  var rev=stu.reduce(function(x,s){return x+(s.paid||0)},0);
+  var out=stu.reduce(function(x,s){return x+((s.total_fee||0)-(s.paid||0))},0);
+  var totExp=exp.reduce(function(x,e){return x+(e.amount||0)},0);
+  var pre2=att.filter(function(a){return a.status==='P'}).length;
+  var progs=(await sb.from('programs').select('id,name,code,color')).data||[];
+  H('CON','<div class="sg">'+
+    '<div class="sc c-or"><div class="sl">Active Students</div><div class="sv">'+stu.filter(function(s){return s.status==='active'}).length+'</div><div class="ss">'+stu.length+' total</div></div>'+
+    '<div class="sc c-gr"><div class="sl">Revenue</div><div class="sv" style="font-size:18px">'+fmt(rev)+'</div></div>'+
+    '<div class="sc c-re"><div class="sl">Outstanding</div><div class="sv" style="font-size:18px">'+fmt(out)+'</div></div>'+
+    '<div class="sc c-ye"><div class="sl">Expenses</div><div class="sv" style="font-size:18px">'+fmt(totExp)+'</div></div>'+
+    '<div class="sc c-bl"><div class="sl">Present Today</div><div class="sv">'+pre2+'</div><div class="ss">of '+stu.length+'</div></div>'+
+    '<div class="sc c-pu"><div class="sl">Programs</div><div class="sv">'+progs.length+'</div></div>'+
+  '</div><div class="tc2">'+
+  '<div class="tw"><div class="th"><h3>Program Enrollment</h3></div><table><thead><tr><th>Program</th><th>Count</th></tr></thead><tbody>'+progs.map(function(p){var c=stu.filter(function(s){return s.program_id===p.id}).length;return'<tr><td class="tdm" style="font-size:12.5px">'+p.name+'</td><td>'+bdg('b'+((p.color||'b')[0]),c)+'</td></tr>'}).join('')+'</tbody></table></div>'+
+  '<div class="tw"><div class="th"><h3>Top Outstanding</h3></div><div style="overflow-x:auto"><table><thead><tr><th>Student</th><th>Owes</th><th>Guardian</th><th>Guardian Phone</th><th>Guardian Email</th></tr></thead><tbody>'+stu.filter(function(s){return(s.total_fee||0)>(s.paid||0)}).slice(0,5).map(function(s){return'<tr><td class="tdm">'+s.name.split(' ').slice(0,2).join(' ')+'</td><td style="color:var(--red);font-weight:600">'+fmt((s.total_fee||0)-(s.paid||0))+'</td><td style="font-size:12px">'+(s.guardian||'\u2014')+'</td><td style="font-size:11px;color:var(--text2)">'+(s.guardian_phone||'\u2014')+'</td><td style="font-size:11px;color:var(--text2)">'+(s.guardian_email||'\u2014')+'</td></tr>'}).join('')+'</tbody></table></div></div>'+
+  '</div>');
+}
+
+async function pStudents(){
+  var stuQ=sb.from('students').select('*,programs(name,code,color)').order('name');
+  if(isI()){var _myIds=await getMyStudentIds();if(_myIds&&_myIds.length)stuQ=stuQ.in('id',_myIds);else if(_myIds)stuQ=stuQ.eq('id',-1);}
+  var rs=await Promise.all([stuQ,sb.from('programs').select('id,code')]);
+  var stu=rs[0].data||[],progs=rs[1].data||[];
+  // Filter out instructor and admin accounts from student list
+  if(isA()&&stu.length){
+    var staffUids=stu.filter(function(s){return s.user_id;}).map(function(s){return s.user_id;});
+    if(staffUids.length){
+      var staffProfs=(await sb.from('profiles').select('id,role').in('id',staffUids)).data||[];
+      var staffSet={};staffProfs.forEach(function(p){if(p.role==='instructor'||p.role==='admin')staffSet[p.id]=1;});
+      stu=stu.filter(function(s){return!s.user_id||!staffSet[s.user_id];});
+    }
+  }
+  // Merge profile photos for students missing photo_url
+  var needPhoto=stu.filter(function(s){return!s.photo_url&&s.user_id;});
+  if(needPhoto.length){
+    var uids=needPhoto.map(function(s){return s.user_id;});
+    var pf=(await sb.from('profiles').select('id,photo_url').in('id',uids)).data||[];
+    var pmap={};pf.forEach(function(p){if(p.photo_url)pmap[p.id]=p.photo_url;});
+    stu.forEach(function(s){if(!s.photo_url&&s.user_id&&pmap[s.user_id])s.photo_url=pmap[s.user_id];});
+  }
+  window._STU=stu;
+  // Load enrollment data to show all programs per student
+  var allIds=stu.map(function(s){return s.id;});
+  var enrData=allIds.length?(await sb.from('student_enrollments').select('student_id,programs(name,code,color)').in('student_id',allIds)).data||[]:[];
+  var enrMap={};enrData.forEach(function(e){if(!enrMap[e.student_id])enrMap[e.student_id]=[];if(e.programs)enrMap[e.student_id].push(e.programs);});
+  window._ENR_MAP=enrMap;
+  function row(s,i){var pp=pct(s.paid||0,s.total_fee||1),pc=s.programs;var enrProgs=enrMap[s.id]||[];var progCell=enrProgs.length?enrProgs.map(function(p){return progBadge(p);}).join(' '):progBadge(pc);return'<tr><td style="color:var(--text3)">'+(i+1)+'</td><td><div style="display:flex;align-items:center;gap:8px">'+avEl('s',s.name,s.photo_url)+'<div><div class="tdm">'+s.name+'</div><div style="font-size:11px;color:var(--text3)">'+(s.email||'')+'</div></div></div></td><td>'+progCell+'</td><td>'+(s.batch||'\u2014')+'</td><td>'+schedBadge(s.class_schedule)+'</td>'+(isA()?'<td>'+bdg(pp>=100?'bg':pp>=50?'by':'br',pp>=100?'Paid':pp>=50?'Partial':'Owing')+pbBar(s.paid,s.total_fee)+'</td>':'')+'<td>'+bdg(s.status==='active'?'bg':'br',s.status)+'</td><td><div style="display:flex;gap:4px"><button class="btn btn-g btn-sm" onclick="mView('+s.id+')">View</button>'+(isA()?'<button class="btn btn-g btn-sm" onclick="mEditStudent('+s.id+')">&#x270E; Edit</button><button class="btn btn-g btn-sm" onclick="mAssignInstructor('+s.id+')">&#x1F464;</button><button class="btn btn-g btn-sm" onclick="mQPay('+s.id+')">&#x1F4B3;</button>':'')+'</div></td></tr>';}
+  H('CON','<div class="sh"><div class="st">'+(isI()?'My Students':'All Students')+' ('+stu.length+')</div><div style="display:flex;gap:8px;flex-wrap:wrap">'+
+  (isA()?'<button class="btn btn-g btn-sm" onclick="mImportStudents()">&#x1F4E5; Import CSV</button><button class="btn btn-g btn-sm" onclick="mDistributeStudents()">&#x1F500; Distribute</button><button class="btn btn-g btn-sm" onclick="mNotifyFees()">&#x1F514; Notify Fees</button>':'')+
+  '<input class="sb2" placeholder="Search\u2026" id="SS" oninput="filtStu()"><select class="fsel" id="SP" onchange="filtStu()"><option value="">All Programs</option>'+progs.map(function(p){return'<option value="'+p.id+'">'+p.code+'</option>'}).join('')+'</select><select class="fsel" id="SST" onchange="filtStu()"><option value="">All Status</option><option>active</option><option>suspended</option></select></div></div>'+
+  '<div class="tw"><div style="overflow-x:auto"><table><thead><tr><th>#</th><th>Student</th><th>Program</th><th>Batch</th><th>Schedule</th>'+(isA()?'<th>Payment</th>':'')+'<th>Status</th><th>Actions</th></tr></thead><tbody id="STB">'+stu.map(row).join('')+'</tbody></table></div></div>');
+}
+async function delStudent(id){
+  if(!confirm('Delete this student? This will remove all their records including payments, attendance and grades. This cannot be undone.'))return;
+  await sb.from('student_enrollments').delete().eq('student_id',id);
+  await sb.from('grades').delete().eq('student_id',id);
+  await sb.from('attendance').delete().eq('student_id',id);
+  await sb.from('payments').delete().eq('student_id',id);
+  await sb.from('students').delete().eq('id',id);
+  pStudents();
+}
+function filtStu(){
+  var q=(G('SS').value||'').toLowerCase(),p=G('SP').value||'',st=G('SST').value||'';
+  var enrMap=window._ENR_MAP||{};
+  var f=(window._STU||[]).filter(function(x){return(!q||(x.name+' '+(x.email||'')).toLowerCase().includes(q))&&(!p||x.program_id==p)&&(!st||x.status===st)});
+  H('STB',f.map(function(s,i){var pp=pct(s.paid||0,s.total_fee||1),pc=s.programs;var enrProgs=enrMap[s.id]||[];var progCell=enrProgs.length?enrProgs.map(function(p){return progBadge(p);}).join(' '):progBadge(pc);return'<tr><td style="color:var(--text3)">'+(i+1)+'</td><td><div style="display:flex;align-items:center;gap:8px">'+avEl('s',s.name,s.photo_url)+'<div><div class="tdm">'+s.name+'</div><div style="font-size:11px;color:var(--text3)">'+(s.email||'')+'</div></div></div></td><td>'+progCell+'</td><td>'+(s.batch||'\u2014')+'</td><td>'+schedBadge(s.class_schedule)+'</td>'+(isA()?'<td>'+bdg(pp>=100?'bg':pp>=50?'by':'br',pp>=100?'Paid':pp>=50?'Partial':'Owing')+pbBar(s.paid,s.total_fee)+'</td>':'')+'<td>'+bdg(s.status==='active'?'bg':'br',s.status)+'</td><td><div style="display:flex;gap:4px"><button class="btn btn-g btn-sm" onclick="mView('+s.id+')">View</button>'+(isA()?'<button class="btn btn-g btn-sm" onclick="mEditStudent('+s.id+')">&#x270E; Edit</button><button class="btn btn-g btn-sm" onclick="mAssignInstructor('+s.id+')">&#x1F464;</button><button class="btn btn-g btn-sm" onclick="mQPay('+s.id+')">&#x1F4B3;</button>':'')+'</div></td></tr>';}).join(''));
+}
+
+async function pPrograms(){
+  var rs=await Promise.all([
+    sb.from('programs').select('*').order('id'),
+    sb.from('student_enrollments').select('student_id,program_id,students(id,name,email,batch,status,photo_url)').order('student_id'),
+    sb.from('students').select('id,name,email,batch,status,photo_url,program_id,class_schedule')
+  ]);
+  var progs=rs[0].data||[],enrAll=rs[1].data||[],allStu=rs[2].data||[];
+  // Build student schedule map from students table
+  var stuSchedMap={};allStu.forEach(function(s){if(s.class_schedule)stuSchedMap[s.id]=s.class_schedule;});
+  // Build map: program_id -> [{student,class_schedule}]
+  var progStudents={};
+  // First, from enrollments
+  enrAll.forEach(function(e){
+    if(!e.students)return;
+    if(!progStudents[e.program_id])progStudents[e.program_id]=[];
+    var sched=stuSchedMap[e.student_id]||'';
+    progStudents[e.program_id].push({s:e.students,sched:sched});
+  });
+  // Then, add students who have program_id but no enrollment record
+  var enrolledIds={};enrAll.forEach(function(e){enrolledIds[e.student_id+'_'+e.program_id]=1;});
+  allStu.forEach(function(s){
+    if(!s.program_id)return;
+    if(enrolledIds[s.id+'_'+s.program_id])return;
+    if(!progStudents[s.program_id])progStudents[s.program_id]=[];
+    progStudents[s.program_id].push({s:s,sched:s.class_schedule||''});
+  });
+  // Separate parent programs and sub-programs
+  var parents=progs.filter(function(p){return!p.parent_id;});
+  var children={};progs.forEach(function(p){if(p.parent_id){if(!children[p.parent_id])children[p.parent_id]=[];children[p.parent_id].push(p);}});
+  function progCard(p,isSub){
+    var enrolled=progStudents[p.id]||[];
+    var c=enrolled.length,cap=p.capacity||20;
+    // Build student list HTML
+    var stuListHTML='';
+    if(enrolled.length){
+      stuListHTML='<div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border)">'+
+      '<div style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;font-weight:500;margin-bottom:6px">Enrolled Students</div>'+
+      '<div style="max-height:200px;overflow-y:auto">'+
+      enrolled.map(function(e){
+        var st=e.s;
+        return'<div style="display:flex;align-items:center;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--border)">'+
+        '<div style="display:flex;align-items:center;gap:6px">'+avEl('s',st.name,st.photo_url)+
+        '<div><div style="font-size:12px;font-weight:500">'+st.name+'</div>'+
+        '<div style="font-size:10px;color:var(--text3)">'+(st.batch||'')+' '+bdg(st.status==='active'?'bg':'br',st.status)+'</div></div></div>'+
+        '<div>'+schedBadge(e.sched)+'</div></div>';
+      }).join('')+'</div></div>';
+    }
+    return'<div class="card" style="'+(isSub?'border-left:3px solid var(--accent);background:var(--bg3)':'')+'">'+
+    '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">'+
+    '<div>'+bdg('b'+((p.color||'b')[0]),p.code)+(isSub?' <span style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px">Sub-Program</span>':'')+'</div>'+
+    '<div style="display:flex;gap:4px;align-items:center">'+bdg(p.status==='active'?'bg':'br',p.status||'Active')+
+    (isA()?'<button class="btn btn-g btn-sm" style="padding:3px 8px;font-size:11px" onclick="mEditProg('+p.id+')">&#x270E;</button>':'')+'</div></div>'+
+    '<div class="ct">'+p.name+'</div><div style="margin-top:10px">'+
+    [['Instructor',p.instructor],['Duration',p.duration],['Schedule',p.schedule],['Cohort',p.cohort]].filter(function(x){return x[1]}).map(function(x){return'<div class="mr"><span class="ml">'+x[0]+'</span><span class="mv" style="font-size:11.5px">'+x[1]+'</span></div>'}).join('')+
+    '<div class="mr"><span class="ml">Students</span><span class="mv">'+c+'/'+cap+'</span></div></div>'+
+    pbBar(c,cap,'pfb')+
+    stuListHTML+
+    (!isSub&&isA()?'<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border)"><button class="btn btn-g btn-sm" style="font-size:11px" onclick="mAddProg('+p.id+')">+ Add Sub-Program</button></div>':'')+
+    '</div>';
+  }
+  var html='';
+  parents.forEach(function(p){
+    html+=progCard(p,false);
+    var subs=children[p.id]||[];
+    subs.forEach(function(sp){html+=progCard(sp,true);});
+  });
+  H('CON','<div class="sh"><div class="st">Programs ('+progs.length+')</div>'+(isA()?'<button class="btn btn-p btn-sm" onclick="mAddProg()">+ New Program</button>':'')+'</div>'+
+  '<div class="cg">'+html+'</div>');
+}
+
+async function pAtt(){
+  var today=new Date().toISOString().split('T')[0];
+  var q=sb.from('students').select('id,name,program_id,programs(code)').order('name');
+  if(isI()){var _myAttIds=await getMyStudentIds();if(_myAttIds&&_myAttIds.length)q=q.in('id',_myAttIds);else if(_myAttIds)q=q.eq('id',-1);}
+  var rs=await Promise.all([q,sb.from('attendance').select('*').eq('date',today)]);
+  var stu=rs[0].data||[],recs=rs[1].data||[];
+  var amap={};recs.forEach(function(a){amap[a.student_id]=a.status});
+  var P=Object.values(amap).filter(function(v){return v==='P'}).length;
+  var Ab=Object.values(amap).filter(function(v){return v==='A'}).length;
+  var L=Object.values(amap).filter(function(v){return v==='L'}).length;
+  var progs=(await sb.from('programs').select('id,code')).data||[];
+  function bstyle(s,active){var c={P:['var(--green)','#000','rgba(63,185,80,.1)','rgba(63,185,80,.3)'],A:['var(--red)','#fff','rgba(248,81,73,.1)','rgba(248,81,73,.3)'],L:['var(--yellow)','#000','rgba(210,153,34,.1)','rgba(210,153,34,.3)']}[s];return'background:'+(active?c[0]:c[2])+';color:'+(active?c[1]:c[0])+';border-color:'+(active?c[0]:c[3]);}
+  H('CON','<div class="sg" style="grid-template-columns:repeat(4,1fr)"><div class="sc c-gr"><div class="sl">Present</div><div class="sv">'+P+'</div></div><div class="sc c-re"><div class="sl">Absent</div><div class="sv">'+Ab+'</div></div><div class="sc c-ye"><div class="sl">Late</div><div class="sv">'+L+'</div></div><div class="sc c-bl"><div class="sl">Unmarked</div><div class="sv">'+(stu.length-P-Ab-L)+'</div></div></div>'+
+  '<div class="sh"><div><div class="st">Today&#x2019;s Attendance</div><div style="font-size:11px;color:var(--text3);margin-top:2px">'+new Date().toLocaleDateString('en-GB',{weekday:'long',year:'numeric',month:'long',day:'numeric'})+'</div></div>'+(isA()?'<select class="fsel" id="ATF" onchange="filtAtt(this.value)"><option value="">All Programs</option>'+progs.map(function(p){return'<option value="'+p.id+'">'+p.code+'</option>'}).join('')+'</select>':'')+'</div>'+
+  '<div id="ATG" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:10px">'+
+  stu.map(function(s){var st=amap[s.id]||'',pc=s.programs;return'<div data-p="'+s.program_id+'" style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:12px"><div style="display:flex;align-items:center;gap:7px;margin-bottom:6px">'+avEl('s',s.name)+'<div style="font-size:12.5px;font-weight:500;color:var(--text)">'+s.name.split(' ').slice(0,2).join(' ')+'</div></div><div style="font-size:10px;color:var(--text3);margin-bottom:7px">'+(pc?pc.code:'')+'</div><div style="display:flex;gap:5px">'+['P','A','L'].map(function(x){return'<button style="flex:1;padding:5px;border-radius:5px;font-size:11.5px;font-weight:500;cursor:pointer;border:1px solid;'+bstyle(x,st===x)+'" onclick="markAtt('+s.id+',&quot;'+x+'&quot;,this)">'+x+'</button>'}).join('')+'</div></div>'}).join('')+'</div>');
+}
+
+async function markAtt(sid,status,btn){
+  var today=new Date().toISOString().split('T')[0];
+  await sb.from('attendance').upsert({student_id:sid,date:today,status:status,marked_by:CU.id},{onConflict:'student_id,date'});
+  var card=btn.closest('[data-p]'),btns=card.querySelectorAll('button');
+  var C2={P:['var(--green)','#000','rgba(63,185,80,.1)','rgba(63,185,80,.3)'],A:['var(--red)','#fff','rgba(248,81,73,.1)','rgba(248,81,73,.3)'],L:['var(--yellow)','#000','rgba(210,153,34,.1)','rgba(210,153,34,.3)']};
+  ['P','A','L'].forEach(function(s,i){var c=C2[s],a=s===status;btns[i].style.background=a?c[0]:c[2];btns[i].style.color=a?c[1]:c[0];btns[i].style.borderColor=a?c[0]:c[3];});
+}
+
+function filtAtt(v){document.querySelectorAll('#ATG>[data-p]').forEach(function(c){c.style.display=(!v||c.dataset.p==v)?'':'none';});}
+function filtGrd(v){document.querySelectorAll('#GTB tr').forEach(function(r){r.style.display=(!v||r.dataset.p==v)?'':'none';});}
+function filtExp(v){document.querySelectorAll('#EXPTB tr').forEach(function(r){r.style.display=(!v||r.dataset.c===v)?'':'none';});}
+
+async function pProgress(){
+  var WTAB=window._WTAB||'tech';
+  var progs=(await sb.from('programs').select('id,code,name')).data||[];
+  var stuQ=sb.from('students').select('id,name,program_id,programs(code,color,name)').order('name');
+  if(isI()){var _myProgIds=await getMyStudentIds();if(_myProgIds&&_myProgIds.length)stuQ=stuQ.in('id',_myProgIds);else if(_myProgIds)stuQ=stuQ.eq('id',-1);}
+  var students=(await stuQ).data||[];
+
+  function renderProgress(){
+    WTAB=window._WTAB||'tech';
+    var tbl=WTAB==='tech'?'weekly_tech':'weekly_arabic';
+    var isTech=WTAB==='tech';
+    var ids=students.map(function(s){return s.id});
+    if(!ids.length){H('PROG_BODY','<div class="empty">No students found.</div>');return;}
+    sb.from(tbl).select('*').in('student_id',ids).order('week_start').then(function(r){
+      var recs=r.data||[];
+      var weeks=[...new Set(recs.map(function(x){return x.week_start}))].sort();
+      if(!weeks.length){H('PROG_BODY','<div class="empty">No weekly records yet. Click <strong>+ Record</strong> to add the first week.</div>');return;}
+      function sc(v){if(v===null||v===undefined)return'<span style="color:var(--text3)">\u2014</span>';return v>=70?'<span style="color:var(--green)">'+v+'</span>':v>=50?'<span style="color:var(--yellow)">'+v+'</span>':'<span style="color:var(--red)">'+v+'</span>';}
+      var colSpan=isTech?3:1;
+      var html='<div style="overflow-x:auto"><table><thead><tr>'+
+        '<th>Student</th><th>Program</th>'+
+        weeks.map(function(w){
+          var rec=recs.find(function(x){return x.week_start===w});
+          var lbl=rec?rec.week_label:w;
+          if(isTech) return'<th colspan="3" style="text-align:center;border-left:1px solid var(--border);white-space:nowrap">'+lbl+'<div style="display:flex;gap:4px;justify-content:center;margin-top:2px"><span style="font-size:8px;color:var(--accent);font-weight:600">A1</span><span style="font-size:8px;color:var(--blue);font-weight:600">A2</span><span style="font-size:8px;color:var(--purple);font-weight:600">WC</span></div></th>';
+          return'<th style="text-align:center;border-left:1px solid var(--border);white-space:nowrap">'+lbl+'<div style="font-size:8px;color:var(--blue);font-weight:600;margin-top:2px">TEST</div></th>';
+        }).join('')+
+        '<th>Avg</th><th></th></tr></thead><tbody>';
+      students.forEach(function(s){
+        var pc=s.programs;
+        var sRecs=recs.filter(function(x){return x.student_id===s.id});
+        var scores=[];
+        var cells=weeks.map(function(w){
+          var rec=sRecs.find(function(x){return x.week_start===w});
+          if(isTech){
+            var a1=rec?rec.assignment1:null,a2=rec?rec.assignment2:null,wc=rec?rec.weekly_challenge:null;
+            if(a1!==null&&a1!==undefined){scores.push(a1);scores.push(a2);scores.push(wc);}
+            return'<td style="text-align:center;border-left:1px solid var(--border);font-size:12px">'+sc(a1)+'</td><td style="text-align:center;font-size:12px">'+sc(a2)+'</td><td style="text-align:center;font-size:12px">'+sc(wc)+'</td>';
+          }else{
+            var wt=rec?rec.weekly_test:null;
+            if(wt!==null&&wt!==undefined)scores.push(wt);
+            return'<td style="text-align:center;border-left:1px solid var(--border);font-size:12px">'+sc(wt)+'</td>';
+          }
+        }).join('');
+        var savg=scores.length?Math.round(scores.reduce(function(a,b){return a+b},0)/scores.length):null;
+        var avgCell=savg===null?'\u2014':(savg>=70?'<strong style="color:var(--green)">'+savg+'%</strong>':savg>=50?'<strong style="color:var(--yellow)">'+savg+'%</strong>':'<strong style="color:var(--red)">'+savg+'%</strong>');
+        html+='<tr><td class="tdm" style="white-space:nowrap">'+s.name.split(' ')[0]+'</td><td>'+(pc?progBadge(pc):'\u2014')+'</td>'+cells+'<td>'+avgCell+'</td>';
+        html+='<td><button class="btn btn-g btn-sm" onclick="mEditWeekly('+s.id+',&quot;'+(WTAB)+'&quot;)">Edit</button></td></tr>';
+      });
+      html+='</tbody></table></div>';
+      H('PROG_BODY',html);
+    });
+  }
+  window._renderProgress=renderProgress;
+
+  H('CON',
+    '<div class="sh"><div class="st">Academic Progress</div>'+
+    '<div style="display:flex;gap:6px;flex-wrap:wrap">'+
+    '<button class="btn '+(WTAB==='tech'?'btn-p':'btn-g')+' btn-sm" onclick="window._WTAB=&quot;tech&quot;;window._renderProgress()">&#x1F4BB; Tech</button>'+
+    '<button class="btn '+(WTAB==='arabic'?'btn-p':'btn-g')+' btn-sm" onclick="window._WTAB=&quot;arabic&quot;;window._renderProgress()">&#x1F4D6; Arabic</button>'+
+    (isA()||isI()?'<button class="btn btn-p btn-sm" onclick="mWeeklyRecord()">+ Record</button>':'')+'</div></div>'+
+    '<div class="tw"><div class="th" id="PTABS"><h3>Weekly Scores — '+(WTAB==='tech'?'Tech Programs':'Arabic Program')+'</h3></div>'+
+    '<div id="PROG_BODY"><div class="ls"><div class="sp2"></div>Loading…</div></div></div>'
+  );
+  renderProgress();
+}
+async function pPayments(){
+  var rs=await Promise.all([sb.from('students').select('paid,total_fee'),sb.from('payments').select('*,students(name)').order('created_at',{ascending:false})]);
+  var stu=rs[0].data||[],pays=rs[1].data||[];
+  var rev=stu.reduce(function(x,s){return x+(s.paid||0)},0),tot=stu.reduce(function(x,s){return x+(s.total_fee||0)},0);
+  H('CON','<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px"><div class="sc c-bl"><div class="sl">Total Expected</div><div class="sv" style="font-size:16px">'+fmt(tot)+'</div></div><div class="sc c-gr"><div class="sl">Collected</div><div class="sv" style="font-size:16px;color:var(--green)">'+fmt(rev)+'</div></div><div class="sc c-re"><div class="sl">Outstanding</div><div class="sv" style="font-size:16px;color:var(--red)">'+fmt(tot-rev)+'</div></div></div>'+
+  '<div class="tw"><div class="th"><h3>Payment History</h3><button class="btn btn-p btn-sm" onclick="mRecPay()">+ Record</button></div><div style="overflow-x:auto"><table><thead><tr><th>Student</th><th>Amount</th><th>Date</th><th>Method</th><th>Note</th></tr></thead><tbody>'+
+  pays.map(function(p){return'<tr><td class="tdm">'+((p.students&&p.students.name)||'\u2014')+'</td><td style="color:var(--green);font-weight:600">'+fmt(p.amount)+'</td><td>'+(p.date||'')+'</td><td>'+bdg('bb',p.method||'')+'</td><td style="font-size:11px;color:var(--text3)">'+(p.note||'')+'</td></tr>'}).join('')+
+  '</tbody></table></div></div>');
+}
+
+async function pExpenses(){
+  var exp=(await sb.from('expenses').select('*').order('created_at',{ascending:false})).data||[];
+  var tot=exp.reduce(function(x,e){return x+(e.amount||0)},0);
+  var rec=exp.filter(function(e){return e.recurring}).reduce(function(x,e){return x+(e.amount||0)},0);
+  var byC={};exp.forEach(function(e){byC[e.category]=(byC[e.category]||0)+(e.amount||0)});
+  var top=Object.entries(byC).sort(function(a,b){return b[1]-a[1]});
+  H('CON','<div class="sg"><div class="sc c-re"><div class="sl">Total Expenses</div><div class="sv" style="font-size:18px">'+fmt(tot)+'</div></div><div class="sc c-or"><div class="sl">Recurring</div><div class="sv" style="font-size:18px">'+fmt(rec)+'</div></div><div class="sc c-bl"><div class="sl">One-time</div><div class="sv" style="font-size:18px">'+fmt(tot-rec)+'</div></div><div class="sc c-pu"><div class="sl">Top Category</div><div class="sv" style="font-size:14px;margin-top:4px">'+(top[0]?top[0][0]:'\u2014')+'</div></div></div>'+
+  '<div class="tw"><div class="th"><h3>All Expenses ('+exp.length+')</h3>'+
+  '<select class="fsel" onchange="filtExp(this.value)"><option value="">All Categories</option>'+ECATS.map(function(c){return'<option>'+c+'</option>'}).join('')+'</select>'+
+  '<button class="btn btn-p btn-sm" onclick="mAddExp()">+ Add</button></div>'+
+  '<div style="overflow-x:auto"><table><thead><tr><th>Title</th><th>Category</th><th>Amount</th><th>Date</th><th>Type</th><th>Note</th><th></th></tr></thead><tbody id="EXPTB">'+
+  exp.map(function(e){return'<tr data-c="'+e.category+'"><td class="tdm">'+e.title+'</td><td>'+bdg('ec-'+e.category,e.category)+'</td><td style="color:var(--red);font-weight:600">'+fmt(e.amount)+'</td><td>'+(e.date||'')+'</td><td>'+bdg(e.recurring?'bg':'bgr',e.recurring?'Recurring':'One-time')+'</td><td style="font-size:11px;color:var(--text3)">'+(e.note||'')+'</td><td><button class="btn btn-d btn-sm" onclick="delExp('+e.id+')">Delete</button></td></tr>'}).join('')+
+  '</tbody></table></div></div>');
+}
+async function delExp(id){if(!confirm('Delete this expense?'))return;await sb.from('expenses').delete().eq('id',id);pExpenses();}
+
+async function pUsers(){
+  // Query both profiles AND students to show everyone
+  var res = await sb.from('profiles').select('*').order('created_at');
+  var profiles = res.data || [];
+  var err = res.error;
+  // Fetch students to get login emails (email is on students table, linked via user_id)
+  var stuRes = await sb.from('students').select('user_id,email');
+  var stuByUid = {};
+  (stuRes.data||[]).forEach(function(s){if(s.user_id)stuByUid[s.user_id]=s;});
+  // For profiles without a student record, try to find email by name match
+  var stuByName = {};
+  (stuRes.data||[]).forEach(function(s){if(s.email)stuByName[(s.name||'').toLowerCase()]=s.email;});
+  function getUserEmail(p){
+    if(p.id===CU.id)return CU.email;
+    var stu=stuByUid[p.id];
+    if(stu&&stu.email)return stu.email;
+    return '';
+  }
+
+  // If profiles empty, fall back to showing students table directly
+  if(profiles.length === 0){
+    var sres = await sb.from('students').select('*,programs(code,color)').order('created_at');
+    console.log('students fallback:', sres);
+    var students = sres.data || [];
+    if(students.length > 0){
+      H('CON','<div class="sh"><div class="st">Users — showing from students table ('+students.length+')</div></div>'+
+      '<div class="rn">Profiles table appears empty. Showing student records instead. Run <strong>nuclear_fix.sql</strong> in Supabase to fix this permanently.</div>'+
+      '<div class="tw"><div style="overflow-x:auto"><table><thead><tr><th>#</th><th>Student</th><th>Program</th><th>Batch</th><th>Status</th><th>Role</th></tr></thead><tbody>'+
+      students.map(function(s,i){var pc=s.programs;return'<tr><td style="color:var(--text3)">'+(i+1)+'</td>'+
+      '<td><div style="display:flex;align-items:center;gap:8px">'+avEl('s',s.name)+'<div><div class="tdm">'+s.name+'</div><div style="font-size:11px;color:var(--text3)">'+(s.email||'')+'</div></div></div></td>'+
+      '<td>'+(pc?bdg('b'+((pc.color||'b')[0]),pc.code):bdg('bgr','—'))+'</td>'+
+      '<td>'+(s.batch||'—')+'</td>'+
+      '<td>'+bdg(s.status==='active'?'bg':'br',s.status||'active')+'</td>'+
+      '<td>'+bdg('bg','student')+'</td>'+
+      '</tr>';}).join('')+
+      '</tbody></table></div></div>'+
+      '<div class="tip">'+
+      (err?'Profile query error: '+err.message+' | ':'Error: ')+
+      'To fix User Management permanently, run nuclear_fix.sql in Supabase SQL Editor.</div>');
+      return;
+    }
+    H('CON','<div class="empty">No users found.<br><br>'+
+    (err?'<strong>Error:</strong> '+err.message+'<br><br>':'')+
+    'Run <strong>nuclear_fix.sql</strong> in Supabase SQL Editor to backfill all users.</div>');
+    return;
+  }
+
+  H('CON','<div class="sh"><div class="st">Users ('+profiles.length+')</div></div>'+
+  '<div class="tw"><div style="overflow-x:auto"><table><thead><tr><th>#</th><th>User</th><th>Email / Login</th><th>Role</th><th>Program</th><th>Joined</th><th>Actions</th></tr></thead><tbody>'+
+  profiles.map(function(p,i){var email=getUserEmail(p);return'<tr><td style="color:var(--text3)">'+(i+1)+'</td>'+
+  '<td><div style="display:flex;align-items:center;gap:8px">'+avEl(p.role,p.name)+'<div><div class="tdm">'+p.name+'</div><div style="font-size:11px;color:var(--text3)">'+(p.phone||'')+'</div></div></div></td>'+
+  '<td><div style="font-size:12px;word-break:break-all">'+(email||'<span style="color:var(--text3)">\u2014</span>')+'</div></td>'+
+  '<td>'+bdg(p.role==='admin'?'bo':p.role==='instructor'?'bb':'bg',p.role)+(p.role==='instructor'&&p.specialty?'<div style="font-size:10px;color:var(--text3);margin-top:2px">'+p.specialty+'</div>':'')+'</td>'+
+  '<td>'+(p.program_ids&&p.program_ids.length?p.program_ids.map(function(pid){return bdg('bgr','#'+pid);}).join(' '):(p.program_id?bdg('bgr','#'+p.program_id):'<span style="color:var(--text3);font-size:11px">\u2014</span>'))+'</td>'+
+  '<td style="font-size:12px">'+((p.created_at||'').split('T')[0])+'</td>'+
+  '<td><div style="display:flex;gap:4px;flex-wrap:wrap">'+
+  (email?'<button class="btn btn-g btn-sm" onclick="resetUserPw(&quot;'+email.replace(/"/g,'&apos;')+'&quot;,&quot;'+p.name.replace(/"/g,'&apos;')+'&quot;)">&#x1F512; Reset PW</button>':'')+
+  (p.id!==CU.id?'<button class="btn btn-g btn-sm" onclick="mChangeRole(&quot;'+p.id+'&quot;,&quot;'+p.role+'&quot;,&quot;'+p.name.replace(/"/g,"'")+'&quot;)">Change Role</button><button class="btn btn-d btn-sm" onclick="removeUser(&quot;'+p.id+'&quot;,&quot;'+p.name+'&quot;)">Remove</button>':'<span style="font-size:11px;color:var(--text3)">You</span>')+
+  '</div></td>'+
+  '</tr>';}).join('')+
+  '</tbody></table></div></div><div class="tip">New users register via the Register tab on the login screen.</div>');
+}
+
+async function removeUser(uid, name){
+  if(!confirm('Remove '+name+' from the system?\n\nThis will delete their profile and student record. This cannot be undone.'))return;
+  // Delete student record first
+  await sb.from('students').delete().eq('user_id', uid);
+  // Delete profile
+  await sb.from('profiles').delete().eq('id', uid);
+  // Note: auth.users deletion requires admin API — we just remove DB records
+  // The user won't be able to access the system even if auth record remains
+  pUsers();
+}
+
+async function resetUserPw(email, name){
+  if(!confirm('Send a password reset email to '+name+' ('+email+')?\n\nThey will receive an email with a link to set a new password.'))return;
+  try{
+    var r=await sb.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname});
+    if(r.error){alert('Error: '+r.error.message);return;}
+    alert('Password reset email sent to '+email+'.\n\n'+name+' should check their inbox (and spam folder) for the reset link.');
+  }catch(e){alert('Failed to send reset email: '+e.message);}
+}
+
+async function pReports(){
+  H('CON','<div class="sh"><div class="st">Reports &amp; Exports</div></div><div class="cg">'+
+  [['&#x1F465;','Student Report','students'],['&#x1F4B0;','Payment Report','payments'],['&#x1F4C5;','Attendance','attendance'],['&#x1F4CA;','Grades Report','grades'],['&#x1F9FE;','Expense Report','expenses'],['&#x1F4C8;','Financial Summary','financial']].map(function(r){return'<div class="card"><div style="font-size:24px;margin-bottom:8px">'+r[0]+'</div><div class="ct" style="margin-bottom:5px">'+r[1]+'</div><div style="display:flex;gap:6px;margin-top:10px"><button class="btn btn-g btn-sm" style="flex:1" onclick="exportCSV(&quot;'+r[2]+'&quot;)">CSV</button><button class="btn btn-p btn-sm" style="flex:1" onclick="exportPDF(&quot;'+r[2]+'&quot;,this)">PDF</button></div></div>'}).join('')+'</div>');
+}
+
+async function exportCSV(type){
+  var rows=[];
+  if(type==='students'){var d=(await sb.from('students').select('*,programs(name)')).data||[];rows=[['Name','Email','Phone','Program','Batch','Status','Paid','Total','Balance']].concat(d.map(function(s){return[s.name,s.email||'',s.phone||'',(s.programs&&s.programs.name)||'',s.batch||'',s.status,s.paid||0,s.total_fee||0,(s.total_fee||0)-(s.paid||0)]}));}
+  else if(type==='payments'){var d=(await sb.from('payments').select('*,students(name)').order('date',{ascending:false})).data||[];rows=[['Student','Amount','Date','Method','Note']].concat(d.map(function(p){return[(p.students&&p.students.name)||'',p.amount,p.date,p.method,p.note||'']}));}
+  else if(type==='grades'){var d=(await sb.from('grades').select('*,students(name,programs(code))')).data||[];rows=[['Student','Program','Assignments','Project','Presentation','Assessment','Average']].concat(d.map(function(g){var a=avg({a:g.assignments,b:g.project,c:g.presentation,d:g.assessment});return[(g.students&&g.students.name)||'',(g.students&&g.students.programs&&g.students.programs.code)||'',g.assignments,g.project,g.presentation,g.assessment,a]}));}
+  else if(type==='expenses'){var d=(await sb.from('expenses').select('*').order('date',{ascending:false})).data||[];rows=[['Title','Category','Amount','Date','Recurring','Note']].concat(d.map(function(e){return[e.title,e.category,e.amount,e.date,e.recurring?'Yes':'No',e.note||'']}));}
+  else if(type==='attendance'){var d=(await sb.from('attendance').select('*,students(name)').order('date',{ascending:false})).data||[];rows=[['Student','Date','Status']].concat(d.map(function(a){return[(a.students&&a.students.name)||'',a.date,a.status]}));}
+  else{var sd=(await sb.from('students').select('paid,total_fee')).data||[],ed=(await sb.from('expenses').select('amount')).data||[];var rv=sd.reduce(function(x,s){return x+(s.paid||0)},0),ex=ed.reduce(function(x,e){return x+(e.amount||0)},0);rows=[['Metric','Amount'],['Revenue',rv],['Expenses',ex],['Net',rv-ex],['Outstanding',sd.reduce(function(x,s){return x+((s.total_fee||0)-(s.paid||0))},0)]];}
+  var csv=rows.map(function(r){return r.map(function(c){return'"'+String(c||'').replace(/"/g,'""')+'"'}).join(',')}).join('\n');
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=type+'-report.csv';a.click();
+}
+
+async function pMyProfile(){
+  // Re-fetch profile to get latest photo_url
+  var pr=await sb.from('profiles').select('*').eq('id',CU.id).single();if(pr.data)CP=pr.data;
+  var s=(await sb.from('students').select('*,programs(name,code,color)').eq('user_id',CU.id).maybeSingle()).data;
+  var myPhoto=(s&&s.photo_url)||(CP&&CP.photo_url)||null;
+  var pc=s&&s.programs,pp=pct((s&&s.paid)||0,(s&&s.total_fee)||1);
+  // Fetch enrolled programs with instructor info
+  var myEnr=s?(await sb.from('student_enrollments').select('*,programs(id,name,code,color),profiles!instructor_id(name)').eq('student_id',s.id)).data||[]:[];
+  var avatarHtml=myPhoto?'<img src="'+myPhoto+'" style="width:50px;height:50px;border-radius:50%;object-fit:cover;cursor:pointer;border:2px solid var(--accent)" onclick="triggerPhotoUpload(\''+(s?'student':'profile')+'\','+(s?s.id:0)+')">':'<div class="av av-s" style="width:50px;height:50px;font-size:16px;cursor:pointer;border:2px solid transparent" onclick="triggerPhotoUpload(\''+(s?'student':'profile')+'\','+(s?s.id:0)+')">'+ini2(CP&&CP.name)+'</div>';
+  // Build enrolled programs section
+  var enrHTML='';
+  if(s&&myEnr.length){
+    enrHTML='<div style="background:var(--bg3);border-radius:8px;padding:10px 12px;margin-bottom:12px">'+
+    '<div style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;font-weight:500">Enrolled Programs</div>'+
+    '<div style="display:flex;flex-direction:column;gap:6px">'+myEnr.map(function(e){
+      if(!e.programs)return'';
+      return'<div style="display:flex;align-items:center;justify-content:space-between;padding:6px 8px;background:var(--bg2);border-radius:6px;border:1px solid var(--border)">'+
+      '<div>'+progBadge(e.programs)+'</div>'+
+      (e.profiles?'<div style="font-size:11px;color:var(--text3)">Instructor: '+e.profiles.name+'</div>':'')+
+      '</div>';
+    }).join('')+'</div></div>';
+  }
+  // Build schedule section
+  var schedHTML='';
+  if(s&&s.class_schedule){
+    schedHTML='<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px">'+
+    '<div style="grid-column:1/-1"><div style="font-size:10px;color:var(--text3);text-transform:uppercase;margin-bottom:3px">Class Schedule</div>'+
+    '<div style="font-size:13px">'+schedBadge(s.class_schedule)+'</div></div></div>';
+  }
+  H('CON','<div class="pc"><div style="display:flex;align-items:center;gap:14px;margin-bottom:18px">'+avatarHtml+'<div><div style="font-size:16px;font-weight:600">'+(CP&&CP.name||'')+'</div><div style="font-size:12px;color:var(--text3);margin-top:2px">'+CU.email+'</div>'+(pc?'<div style="margin-top:6px">'+progBadge(pc)+'</div>':'')+'</div></div>'+
+  '<div style="font-size:10px;color:var(--text3);margin-bottom:10px;cursor:pointer" onclick="triggerPhotoUpload(\''+(s?'student':'profile')+'\','+(s?s.id:0)+')">&#x1F4F7; Click avatar to change photo</div>'+
+  '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px">'+[['Phone',(CP&&CP.phone)||'\u2014'],['Batch',(s&&s.batch)||'\u2014'],['Status',(s&&s.status)||'Active'],['Program',(s&&s.programs&&s.programs.name)||'\u2014']].map(function(x){return'<div><div style="font-size:10px;color:var(--text3);text-transform:uppercase;margin-bottom:3px">'+x[0]+'</div><div style="font-size:13.5px">'+x[1]+'</div></div>'}).join('')+'</div>'+
+  schedHTML+enrHTML+
+  (s?'<div style="background:var(--bg3);border-radius:8px;padding:10px 12px;margin-bottom:12px">'+
+  '<div style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;font-weight:500">Guardian / Parent</div>'+
+  '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">'+
+  [['Name',s.guardian||'\u2014'],['Email',s.guardian_email||'\u2014'],['Phone',s.guardian_phone||'\u2014']].map(function(x){return'<div><div style="font-size:9px;color:var(--text3);text-transform:uppercase;margin-bottom:2px">'+x[0]+'</div><div style="font-size:12.5px">'+x[1]+'</div></div>';}).join('')+
+  '</div></div>':'')+
+  '<button class="btn btn-g btn-sm" onclick="mMyIDCard()">&#x1FAA6; My ID Card</button>'+
+  '</div>'+
+  (s?'<div class="pc"><div style="font-weight:600;margin-bottom:12px">Payment Status</div><div style="display:flex;gap:20px;margin-bottom:12px">'+[['Total Fee',fmt(s.total_fee||0),'var(--text)'],['Paid',fmt(s.paid||0),'var(--green)'],['Balance',(s.total_fee||0)-(s.paid||0)>0?fmt((s.total_fee||0)-(s.paid||0)):'Cleared',(s.total_fee||0)-(s.paid||0)>0?'var(--red)':'var(--green)']].map(function(x){return'<div><div style="font-size:10px;color:var(--text3);text-transform:uppercase;margin-bottom:3px">'+x[0]+'</div><div style="font-size:18px;font-weight:700;color:'+x[2]+'">'+x[1]+'</div></div>'}).join('')+'</div><div class="pb" style="height:8px;border-radius:4px"><div class="pf pfg" style="width:'+pp+'%;height:8px;border-radius:4px"></div></div><div style="font-size:11px;color:var(--text3);margin-top:4px">'+pp+'% paid</div></div>':''));
+}
+
+async function pMyProgress(){
+  var s=(await sb.from('students').select('id,program_id,programs(name,color,code)').eq('user_id',CU.id).maybeSingle()).data;
+  if(!s){H('CON','<div class="empty">No student record linked to your account yet.</div>');return}
+  // Load all enrollments
+  var allEnr=(await sb.from('student_enrollments').select('*,programs(id,name,code,color),profiles!instructor_id(name,specialty)').eq('student_id',s.id)).data||[];
+  var MYTAB=window._MYTAB||'tech';
+  async function renderMyProgress(){
+    MYTAB=window._MYTAB||'tech';
+    var tbl=MYTAB==='tech'?'weekly_tech':'weekly_arabic';
+    var label=MYTAB==='tech'?'Tech Program Weekly Scores':'Arabic Program Weekly Scores';
+    var r=await sb.from(tbl).select('*').eq('student_id',s.id).order('week_start');
+    var recs=r.data||[];
+    var pc=s.programs;
+    var enrBadges=allEnr.map(function(e){return e.programs?'<span style="background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:3px 8px;font-size:11px;font-weight:600">'+e.programs.name+(e.profiles?' · <span style="color:var(--text3)">'+e.profiles.name+'</span>':'')+'</span>':'';}).join(' ');
+    var html='<div class="sh" style="margin-bottom:12px"><div class="st">'+label+'</div>'+(enrBadges?'<div style="margin-top:4px;display:flex;gap:6px;flex-wrap:wrap">'+enrBadges+'</div>':'')+'</div>';
+    if(!recs.length){
+      H('MY_PROG','<div class="empty">No '+MYTAB+' records yet. Your instructor will add them weekly.</div>');return;
+    }
+    function score(v){return v>=70?'<span style="color:var(--green);font-weight:600">'+v+'%</span>':v>=50?'<span style="color:var(--yellow);font-weight:600">'+v+'%</span>':'<span style="color:var(--red);font-weight:600">'+v+'%</span>';}
+    if(MYTAB==='tech'){
+      // Tech: Assignment 1, Assignment 2, Weekly Challenge
+      var allScores=[];
+      recs.forEach(function(x){allScores.push(x.assignment1||0,x.assignment2||0,x.weekly_challenge||0);});
+      var avgA1=Math.round(recs.reduce(function(a,x){return a+(x.assignment1||0)},0)/recs.length);
+      var avgA2=Math.round(recs.reduce(function(a,x){return a+(x.assignment2||0)},0)/recs.length);
+      var avgWC=Math.round(recs.reduce(function(a,x){return a+(x.weekly_challenge||0)},0)/recs.length);
+      var overall=Math.round((avgA1+avgA2+avgWC)/3);
+      var letter=overall>=90?'A+':overall>=80?'A':overall>=70?'B':overall>=60?'C':'D';
+      html+='<div class="sg" style="grid-template-columns:repeat(5,1fr);margin-bottom:16px">'+
+        '<div class="sc c-bl"><div class="sl">Weeks</div><div class="sv">'+recs.length+'</div></div>'+
+        '<div class="sc c-gr"><div class="sl">Avg A1</div><div class="sv">'+avgA1+'%</div></div>'+
+        '<div class="sc c-bl"><div class="sl">Avg A2</div><div class="sv">'+avgA2+'%</div></div>'+
+        '<div class="sc c-pu"><div class="sl">Avg Challenge</div><div class="sv">'+avgWC+'%</div></div>'+
+        '<div class="sc '+(overall>=70?'c-gr':overall>=50?'c-ye':'c-re')+'"><div class="sl">Overall</div><div class="sv">'+overall+'%</div><div class="ss">'+letter+'</div></div></div>';
+      html+='<div class="tw"><div class="th"><h3>Week by Week</h3></div><div style="overflow-x:auto"><table><thead><tr><th>Week</th><th>Date</th><th>A1</th><th>A2</th><th>Challenge</th><th>Avg</th><th>Note</th></tr></thead><tbody>'+
+      recs.map(function(rec){
+        var a1=rec.assignment1||0,a2=rec.assignment2||0,wc=rec.weekly_challenge||0,wavg=Math.round((a1+a2+wc)/3);
+        return'<tr><td class="tdm">'+rec.week_label+'</td><td style="font-size:11px;color:var(--text3)">'+rec.week_start+'</td><td>'+score(a1)+'</td><td>'+score(a2)+'</td><td>'+score(wc)+'</td><td>'+score(wavg)+'</td><td style="font-size:11px;color:var(--text3)">'+(rec.note||'')+'</td></tr>';
+      }).join('')+'</tbody></table></div></div>';
+    }else{
+      // Arabic: Weekly Test only
+      var avgWT=Math.round(recs.reduce(function(a,x){return a+(x.weekly_test||0)},0)/recs.length);
+      var letter=avgWT>=90?'A+':avgWT>=80?'A':avgWT>=70?'B':avgWT>=60?'C':'D';
+      html+='<div class="sg" style="grid-template-columns:repeat(3,1fr);margin-bottom:16px">'+
+        '<div class="sc c-bl"><div class="sl">Weeks Recorded</div><div class="sv">'+recs.length+'</div></div>'+
+        '<div class="sc c-pu"><div class="sl">Avg Test</div><div class="sv">'+avgWT+'%</div></div>'+
+        '<div class="sc '+(avgWT>=70?'c-gr':avgWT>=50?'c-ye':'c-re')+'"><div class="sl">Overall</div><div class="sv">'+avgWT+'%</div><div class="ss">'+letter+'</div></div></div>';
+      html+='<div class="tw"><div class="th"><h3>Week by Week</h3></div><div style="overflow-x:auto"><table><thead><tr><th>Week</th><th>Date</th><th>Weekly Test</th><th>Note</th></tr></thead><tbody>'+
+      recs.map(function(rec){
+        var wt=rec.weekly_test||0;
+        return'<tr><td class="tdm">'+rec.week_label+'</td><td style="font-size:11px;color:var(--text3)">'+rec.week_start+'</td><td>'+score(wt)+'</td><td style="font-size:11px;color:var(--text3)">'+(rec.note||'')+'</td></tr>';
+      }).join('')+'</tbody></table></div></div>';
+    }
+    H('MY_PROG',html);
+  }
+  window._renderMyProgress=renderMyProgress;
+  window._MYTAB=MYTAB;
+
+  H('CON',
+    '<div style="display:flex;gap:6px;margin-bottom:16px">'+
+    '<button class="btn '+(MYTAB==='tech'?'btn-p':'btn-g')+' btn-sm" onclick="window._MYTAB=&quot;tech&quot;;window._renderMyProgress()">&#x1F4BB; Tech</button>'+
+    '<button class="btn '+(MYTAB==='arabic'?'btn-p':'btn-g')+' btn-sm" onclick="window._MYTAB=&quot;arabic&quot;;window._renderMyProgress()">&#x1F4D6; Arabic</button>'+
+    '</div>'+
+    '<div id="MY_PROG"><div class="ls"><div class="sp2"></div>Loading...</div></div>'
+  );
+  renderMyProgress();
+}
+
+async function pMyPayment(){
+  var s=(await sb.from('students').select('*').eq('user_id',CU.id).maybeSingle()).data;
+  if(!s){H('CON','<div class="empty">No student record found.</div>');return}
+  var pays=(await sb.from('payments').select('*').eq('student_id',s.id).order('date',{ascending:false})).data||[];
+  var pp=pct(s.paid||0,s.total_fee||1);
+  H('CON','<div class="pc"><div style="font-weight:600;font-size:14px;margin-bottom:12px">Payment Overview</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px"><div class="sc c-bl" style="margin:0"><div class="sl">Total Fee</div><div class="sv" style="font-size:16px">'+fmt(s.total_fee||0)+'</div></div><div class="sc c-gr" style="margin:0"><div class="sl">Paid</div><div class="sv" style="font-size:16px;color:var(--green)">'+fmt(s.paid||0)+'</div></div><div class="sc c-re" style="margin:0"><div class="sl">Balance</div><div class="sv" style="font-size:16px;color:'+((s.total_fee||0)-(s.paid||0)>0?'var(--red)':'var(--green)')+'">'+((s.total_fee||0)-(s.paid||0)>0?fmt((s.total_fee||0)-(s.paid||0)):'\u2713')+'</div></div></div>'+
+  '<div class="pb" style="height:8px;border-radius:4px"><div class="pf '+(pp>=100?'pfg':pp>=50?'pfo':'pfr')+'" style="width:'+pp+'%;height:8px;border-radius:4px"></div></div><div style="font-size:11px;color:var(--text3);margin-top:4px">'+pp+'% paid</div></div>'+
+  (pays.length?'<div class="tw"><div class="th"><h3>My Transactions</h3></div><table><thead><tr><th>Amount</th><th>Date</th><th>Method</th><th>Note</th></tr></thead><tbody>'+pays.map(function(p){return'<tr><td style="color:var(--green);font-weight:600">'+fmt(p.amount)+'</td><td>'+(p.date||'')+'</td><td>'+bdg('bb',p.method||'')+'</td><td style="font-size:11px;color:var(--text3)">'+(p.note||'')+'</td></tr>'}).join('')+'</tbody></table></div>':'<div class="empty">No transactions yet.</div>'));
+}
+
+// MODALS
+function openModal(title,body,saveLbl,cb){
+  MSAVE=cb;
+  H('MR','<div class="mo" onclick="if(event.target.classList.contains(&quot;mo&quot;))closeMod()"><div class="mi" onclick="event.stopPropagation()"><div class="mh"><h3>'+title+'</h3><button class="mcl" onclick="closeMod()">&#x2715;</button></div><div class="mbody">'+body+'</div><div class="mfoot"><button class="btn btn-g btn-sm" onclick="closeMod()">Cancel</button><button class="btn btn-p btn-sm" id="MSAVBTN" onclick="saveMod()">'+(saveLbl||'Save')+'</button></div></div></div>');
+}
+function closeMod(){H('MR','');}
+async function saveMod(){if(MSAVE){var b=G('MSAVBTN');if(b){b.innerHTML='<span class="spin"></span>';b.disabled=true;}try{await MSAVE();}catch(e){console.error(e);}}closeMod();}
+
+async function mAddStudent(){
+  var progs=(await sb.from('programs').select('id,name')).data||[];
+  var instructors=(await sb.from('profiles').select('id,name,program_id,specialty').eq('role','instructor').order('name')).data||[];
+  window._newStuPhoto=null;
+  openModal('Register New Student',
+  '<div class="frow"><label class="flb">Student Photo</label><div style="display:flex;align-items:center;gap:10px;margin-top:6px"><div id="FPHOTO_PREV" style="width:40px;height:40px;background:var(--bg4);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--text3)">?</div><button type="button" class="btn btn-g btn-sm" onclick="(function(){var inp=document.createElement(\'input\');inp.type=\'file\';inp.accept=\'image/*\';inp.onchange=function(){if(!inp.files[0])return;resizePhoto(inp.files[0],200,function(d){window._newStuPhoto=d;G(\'FPHOTO_PREV\').innerHTML=\'<img src=\\\'\'+d+\'\\\' style=width:40px;height:40px;border-radius:50%;object-fit:cover>\';});};inp.click();})()">Choose Photo</button></div></div>'+
+  '<div class="g2"><div class="frow"><label class="flb">Full Name</label><input class="fi" id="FN" placeholder="Full name"></div><div class="frow"><label class="flb">Phone</label><input class="fi" id="FPH" placeholder="+234..."></div></div>'+
+  '<div class="frow"><label class="flb">Email</label><input class="fi" id="FEM" type="email" placeholder="email@domain.com"></div>'+
+  '<div class="frow"><label class="flb">Programs / Classes <span style="font-size:10px;color:var(--accent)">Select all that apply</span></label>'+
+  '<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:6px;padding:10px;background:var(--bg3);border-radius:8px">'+
+  progs.map(function(p){return'<label style="display:flex;align-items:center;gap:7px;font-size:13px;cursor:pointer;padding:3px 0"><input type="checkbox" class="fpr-cb" value="'+p.id+'" style="accent-color:var(--accent);width:15px;height:15px"> '+p.name+'</label>';}).join('')+
+  '</div></div>'+
+  '<div class="frow"><label class="flb">Batch</label><input class="fi" id="FBATCH" placeholder="Batch 3"></div>'+
+  schedPickerHTML('FSTU_SCHED','')+
+  '<div class="frow"><label class="flb">Address</label><textarea class="fi" id="FADDR" rows="2" placeholder="Home address" style="resize:vertical"></textarea></div>'+
+  '<div style="font-size:11px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;margin:12px 0 4px;padding-top:10px;border-top:1px solid var(--border)">Guardian / Parent</div>'+
+  '<div class="frow"><label class="flb">Full Name</label><input class="fi" id="FGUARD" placeholder="Parent/Guardian name"></div>'+
+  '<div class="g2"><div class="frow"><label class="flb">Guardian Email</label><input class="fi" id="FGUARD_E" type="email" placeholder="guardian@email.com"></div><div class="frow"><label class="flb">Guardian Phone</label><input class="fi" id="FGUARD_P" placeholder="+234..."></div></div>'+
+  '<div style="font-size:11px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;margin:12px 0 4px;padding-top:10px;border-top:1px solid var(--border)">Fees</div>'+
+  '<div class="g2"><div class="frow"><label class="flb">Total Fee (&#x20a6;)</label><input class="fi" id="FTOT" type="number" placeholder="200000"></div><div class="frow"><label class="flb">Initial Payment (&#x20a6;)</label><input class="fi" id="FPAID" type="number" placeholder="0"></div></div>',
+  'Register Student',async function(){
+    var name=G('FN').value;if(!name)return;
+    var checked=Array.from(document.querySelectorAll('.fpr-cb:checked')).map(function(cb){return parseInt(cb.value);});
+    if(!checked.length){alert('Please select at least one program.');return;}
+    var schedVal=getSchedVal('FSTU_SCHED');
+    var ins={name:name,phone:G('FPH').value||'',email:G('FEM').value||'',program_id:checked[0],program_ids:checked,batch:G('FBATCH').value||'',class_schedule:schedVal||null,address:G('FADDR').value||'',guardian:G('FGUARD').value||'',guardian_email:G('FGUARD_E').value||'',guardian_phone:G('FGUARD_P').value||'',total_fee:parseFloat(G('FTOT').value)||0,paid:parseFloat(G('FPAID').value)||0,status:'active'};
+    if(window._newStuPhoto)ins.photo_url=window._newStuPhoto;
+    var stuRes=await sb.from('students').insert(ins).select().single();
+    if(stuRes.data&&checked.length){
+      var enrs=checked.map(function(pid){return{student_id:stuRes.data.id,program_id:pid};});
+      await sb.from('student_enrollments').insert(enrs);
+    }
+    window._newStuPhoto=null;
+    navTo('students');
+  });
+}
+
+async function mAddProg(parentId){
+  var parentName='';
+  if(parentId){
+    var par=(await sb.from('programs').select('name').eq('id',parentId).maybeSingle()).data;
+    parentName=par?par.name:'';
+  }
+  var instructors=(await sb.from('profiles').select('id,name,specialty').eq('role','instructor').order('name')).data||[];
+  openModal(parentId?'Add Sub-Program under '+parentName:'New Program',
+  (parentId?'<div class="tip" style="margin-bottom:12px">This will be a sub-program/track under <strong>'+parentName+'</strong> with its own instructor and assignments.</div>':'')+
+  '<div class="frow"><label class="flb">Program Name</label><input class="fi" id="PN" placeholder="'+(parentId?'e.g. Frontend Development':'e.g. Mobile Development')+'"></div>'+
+  '<div class="g2"><div class="frow"><label class="flb">Code</label><input class="fi" id="PCODE" placeholder="'+(parentId?'FE':'MOB')+'"></div><div class="frow"><label class="flb">Duration</label><input class="fi" id="PDUR" placeholder="4 months"></div></div>'+
+  '<div class="frow"><label class="flb">Lead Instructor</label><select class="fi" id="PINST"><option value="" data-name="">— Select Instructor —</option>'+instructors.map(function(ins){var label=ins.name+(ins.specialty?' ('+ins.specialty+')':'');return'<option value="'+ins.id+'" data-name="'+ins.name.replace(/"/g,'&quot;')+'">'+label+'</option>';}).join('')+'</select></div>'+
+  schedPickerHTML('PROG_SCHED','')+
+  '<div class="g2"><div class="frow"><label class="flb">Cohort</label><input class="fi" id="PCOH" placeholder="Batch 1"></div><div class="frow"><label class="flb">Capacity</label><input class="fi" id="PCAP" type="number" placeholder="20"></div></div>'+
+  '<div class="frow"><label class="flb">Color</label><select class="fi" id="PCOL"><option value="blue">Blue</option><option value="green">Green</option><option value="red">Red</option><option value="purple">Purple</option><option value="orange">Orange</option></select></div>',
+  'Create',async function(){
+    var name=G('PN').value;if(!name)return;
+    var instSel=G('PINST');
+    var instId=instSel.value||null;
+    var instName=instSel.selectedOptions[0]?instSel.selectedOptions[0].getAttribute('data-name')||'':'';
+    var progSchedVal=getSchedVal('PROG_SCHED');
+    var schedDisplay=progSchedVal?progSchedVal.split(',').map(function(v){var m=SCHED_OPTIONS.filter(function(o){return o.value===v;});return m.length?m[0].label:v;}).join(' & '):'';
+    var ins={name:name,code:G('PCODE').value||'',duration:G('PDUR').value||'',instructor:instName,schedule:schedDisplay,cohort:G('PCOH').value||'',capacity:parseInt(G('PCAP').value)||20,status:'active',color:G('PCOL').value||'blue'};
+    if(parentId)ins.parent_id=parentId;
+    var res=await sb.from('programs').insert(ins).select().single();
+    // Auto-assign: update any existing enrollments for this program
+    if(res.data&&instId){
+      await sb.from('student_enrollments').update({instructor_id:instId}).eq('program_id',res.data.id);
+    }
+    navTo('programs');
+  });
+}
+async function mEditProg(id){
+  var p=(await sb.from('programs').select('*').eq('id',id).single()).data;if(!p)return;
+  var instructors=(await sb.from('profiles').select('id,name,specialty').eq('role','instructor').order('name')).data||[];
+  function ev(v){return(v||'').toString().replace(/"/g,'&quot;');}
+  openModal('Edit Program \u2014 '+p.name,
+  '<div class="frow"><label class="flb">Program Name</label><input class="fi" id="EP_NAME" value="'+ev(p.name)+'"></div>'+
+  '<div class="g2"><div class="frow"><label class="flb">Code</label><input class="fi" id="EP_CODE" value="'+ev(p.code)+'"></div><div class="frow"><label class="flb">Duration</label><input class="fi" id="EP_DUR" value="'+ev(p.duration)+'"></div></div>'+
+  '<div class="frow"><label class="flb">Lead Instructor</label><select class="fi" id="EP_INST"><option value="">— Select Instructor —</option>'+instructors.map(function(ins){var label=ins.name+(ins.specialty?' ('+ins.specialty+')':'');return'<option value="'+ins.id+'" data-name="'+ins.name.replace(/"/g,'&quot;')+'"'+(p.instructor===ins.name?' selected':'')+'>'+label+'</option>';}).join('')+'</select></div>'+
+  schedPickerHTML('EP_SCHED',schedTextToValues(p.schedule))+
+  '<div class="g2"><div class="frow"><label class="flb">Cohort</label><input class="fi" id="EP_COH" value="'+ev(p.cohort)+'"></div><div class="frow"><label class="flb">Capacity</label><input class="fi" id="EP_CAP" type="number" value="'+(p.capacity||20)+'"></div></div>'+
+  '<div class="g2"><div class="frow"><label class="flb">Color</label><select class="fi" id="EP_COL">'+
+  ['blue','green','red','purple','orange'].map(function(c){return'<option value="'+c+'"'+(c===(p.color||'blue')?' selected':'')+'>'+c.charAt(0).toUpperCase()+c.slice(1)+'</option>';}).join('')+
+  '</select></div><div class="frow"><label class="flb">Status</label><select class="fi" id="EP_STAT">'+
+  ['active','inactive'].map(function(st){return'<option value="'+st+'"'+(st===(p.status||'active')?' selected':'')+'>'+st.charAt(0).toUpperCase()+st.slice(1)+'</option>';}).join('')+
+  '</select></div></div>'+
+  (isA()?'<div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)"><button class="btn btn-d btn-sm" onclick="if(confirm(\'Delete this program? Students enrolled will be unaffected but their program reference will be lost.\'))delProg('+id+')">Delete Program</button></div>':''),
+  'Save Changes',async function(){
+    var instSel=G('EP_INST');
+    var instId=instSel.value||null;
+    var instName=instSel.selectedOptions[0]?instSel.selectedOptions[0].getAttribute('data-name')||'':'';
+    var epSchedVal=getSchedVal('EP_SCHED');
+    var epSchedDisplay=epSchedVal?epSchedVal.split(',').map(function(v){var m=SCHED_OPTIONS.filter(function(o){return o.value===v;});return m.length?m[0].label:v;}).join(' & '):'';
+    var upd={
+      name:(G('EP_NAME').value||'').trim(),
+      code:(G('EP_CODE').value||'').trim(),
+      duration:(G('EP_DUR').value||'').trim(),
+      instructor:instName,
+      schedule:epSchedDisplay,
+      cohort:(G('EP_COH').value||'').trim(),
+      capacity:parseInt(G('EP_CAP').value)||20,
+      color:G('EP_COL').value||'blue',
+      status:G('EP_STAT').value||'active'
+    };
+    if(!upd.name){alert('Program name is required.');return;}
+    await sb.from('programs').update(upd).eq('id',id);
+    // Sync: auto-assign this instructor to ALL enrollments for this program
+    if(instId){
+      await sb.from('student_enrollments').update({instructor_id:instId}).eq('program_id',id);
+    }
+    navTo('programs');
+  });
+}
+async function delProg(id){
+  await sb.from('student_enrollments').delete().eq('program_id',id);
+  await sb.from('programs').delete().eq('id',id);
+  closeMod();navTo('programs');
+}
+
+async function mRecPay(){
+  var stu=(await sb.from('students').select('id,name')).data||[];
+  openModal('Record Payment',
+  '<div class="frow"><label class="flb">Student</label><select class="fi" id="PS">'+stu.map(function(s){return'<option value="'+s.id+'">'+s.name+'</option>'}).join('')+'</select></div>'+
+  '<div class="g2"><div class="frow"><label class="flb">Amount (&#x20a6;)</label><input class="fi" id="PA" type="number" placeholder="50000"></div><div class="frow"><label class="flb">Date</label><input class="fi" id="PDATE" type="date" value="'+new Date().toISOString().split('T')[0]+'"></div></div>'+
+  '<div class="frow"><label class="flb">Method</label><select class="fi" id="PM"><option>Bank Transfer</option><option>Cash</option><option>POS</option></select></div>'+
+  '<div class="frow"><label class="flb">Note</label><input class="fi" id="PNOTE" placeholder="e.g. Installment 2"></div>',
+  'Record',async function(){
+    var sid=parseInt(G('PS').value),amt=parseFloat(G('PA').value)||0;
+    await sb.from('payments').insert({student_id:sid,amount:amt,date:G('PDATE').value,method:G('PM').value,note:G('PNOTE').value||'',recorded_by:CU.id});
+    var sr=(await sb.from('students').select('paid,total_fee').eq('id',sid).single()).data;
+    if(sr)await sb.from('students').update({paid:Math.min((sr.paid||0)+amt,(sr.total_fee||9999999))}).eq('id',sid);
+    navTo('payments');
+  });
+}
+
+async function mQPay(sid){
+  var s=(await sb.from('students').select('*').eq('id',sid).single()).data;if(!s)return;
+  var pp=pct(s.paid||0,s.total_fee||1);
+  openModal('Quick Payment \u2014 '+s.name,
+  '<div style="background:var(--bg3);border-radius:8px;padding:12px;margin-bottom:14px"><div class="mr"><span class="ml">Total</span><span class="mv">'+fmt(s.total_fee||0)+'</span></div><div class="mr"><span class="ml">Paid</span><span style="color:var(--green);font-weight:500">'+fmt(s.paid||0)+'</span></div><div class="mr"><span class="ml">Balance</span><span style="color:'+((s.total_fee||0)-(s.paid||0)>0?'var(--red)':'var(--green)')+';font-weight:500">'+((s.total_fee||0)-(s.paid||0)>0?fmt((s.total_fee||0)-(s.paid||0)):'Fully Paid')+'</span></div><div class="pb" style="margin-top:8px"><div class="pf '+(pp>=100?'pfg':'pfo')+'" style="width:'+pp+'%"></div></div></div>'+
+  '<div class="frow"><label class="flb">Amount (&#x20a6;)</label><input class="fi" id="QPA" type="number" placeholder="Enter amount"></div>'+
+  '<div class="frow"><label class="flb">Method</label><select class="fi" id="QPM"><option>Bank Transfer</option><option>Cash</option><option>POS</option></select></div>',
+  'Record',async function(){
+    var amt=parseFloat(G('QPA').value)||0;
+    await sb.from('payments').insert({student_id:sid,amount:amt,date:new Date().toISOString().split('T')[0],method:G('QPM').value||'',note:'Quick payment',recorded_by:CU.id});
+    await sb.from('students').update({paid:Math.min((s.paid||0)+amt,(s.total_fee||0))}).eq('id',sid);
+    navTo('payments');
+  });
+}
+
+async function mView(id){
+  var s=(await sb.from('students').select('*,programs(name,code,color)').eq('id',id).single()).data;if(!s)return;
+  // Check profiles table for photo if student record has none
+  if(!s.photo_url&&s.user_id){
+    var pf=(await sb.from('profiles').select('photo_url').eq('id',s.user_id).maybeSingle()).data;
+    if(pf&&pf.photo_url)s.photo_url=pf.photo_url;
+  }
+  var g=(await sb.from('grades').select('*').eq('student_id',id).maybeSingle()).data;
+  var pc=s.programs;
+  // Load enrollments with instructor info
+  var enrollments=(await sb.from('student_enrollments').select('*,programs(name,code,color),profiles!instructor_id(name,specialty)').eq('student_id',id)).data||[];
+  var viewAvatar=s.photo_url?'<img src="'+s.photo_url+'" style="width:46px;height:46px;border-radius:50%;object-fit:cover'+(isA()?';cursor:pointer':'')+'"'+(isA()?' onclick="closeMod();setTimeout(function(){triggerPhotoUpload(\'student\','+s.id+')},100)" title="Click to change photo"':'')+'>' : '<div class="av av-s" style="width:46px;height:46px;font-size:15px'+(isA()?';cursor:pointer':'')+'"'+(isA()?' onclick="closeMod();setTimeout(function(){triggerPhotoUpload(\'student\','+s.id+')},100)" title="Click to upload photo"':'')+'>' + ini2(s.name)+'</div>';
+  openModal('Student Profile',
+  '<div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--border)">'+viewAvatar+'<div><div style="font-size:15px;font-weight:600">'+s.name+'</div><div style="font-size:11px;color:var(--text3);margin-top:2px">'+(s.email||'')+'</div>'+(pc?'<div style="margin-top:6px">'+progBadge(pc)+'</div>':'')+'</div></div>'+
+  (isA()?'<div style="font-size:10px;color:var(--text3);margin-bottom:10px;margin-top:-10px;cursor:pointer" onclick="closeMod();setTimeout(function(){triggerPhotoUpload(\'student\','+s.id+')},100)">&#x1F4F7; '+(s.photo_url?'Change':'Upload')+' photo</div>':'')+
+  '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">'+[['Batch',s.batch||'\u2014'],['Phone',s.phone||'\u2014'],['Schedule',schedLabel(s.class_schedule)],['Status',s.status||'\u2014'],['Total Fee',fmt(s.total_fee||0)],['Paid',fmt(s.paid||0)],['Balance',(s.total_fee||0)-(s.paid||0)>0?fmt((s.total_fee||0)-(s.paid||0)):'Cleared']].map(function(x){return'<div><div style="font-size:10px;color:var(--text3);text-transform:uppercase;margin-bottom:3px">'+x[0]+'</div><div style="font-size:13px">'+x[1]+'</div></div>'}).join('')+'</div>'+
+  (s.address?'<div style="margin-bottom:14px"><div style="font-size:10px;color:var(--text3);text-transform:uppercase;margin-bottom:3px">Address</div><div style="font-size:13px">'+s.address+'</div></div>':'')+
+  '<div style="margin-bottom:14px"><div style="font-size:10px;color:var(--text3);text-transform:uppercase;margin-bottom:3px">Enrollments &amp; Instructors</div>'+
+  (enrollments.length?enrollments.map(function(e){return'<div style="display:flex;align-items:center;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border)"><div><div style="font-size:12px;font-weight:500">'+(e.programs?e.programs.name:'Program #'+e.program_id)+'</div><div style="font-size:11px;color:var(--text3)">'+(e.profiles?e.profiles.name+(e.profiles.specialty?' ('+e.profiles.specialty+')':''):'No instructor')+'</div></div><div>'+schedBadge(s.class_schedule)+'</div></div>';}).join(''):'<div style="font-size:12px;color:var(--text3)">No enrollment records</div>')+
+  (isA()?'<button class="btn btn-sm" style="margin-top:6px;padding:3px 10px;font-size:11px" onclick="closeMod();setTimeout(function(){mAssignInstructor('+s.id+')},100)">&#x270E; Assign Instructor</button>':'')+
+  '</div>'+
+  '<div style="background:var(--bg3);border-radius:8px;padding:10px 12px;margin-bottom:'+(g?'14px':'0')+'">'+
+  '<div style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;font-weight:500">Guardian / Parent</div>'+
+  '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">'+
+  [['Name',s.guardian||'\u2014'],['Email',s.guardian_email||'\u2014'],['Phone',s.guardian_phone||'\u2014']].map(function(x){return'<div><div style="font-size:9px;color:var(--text3);text-transform:uppercase;margin-bottom:2px">'+x[0]+'</div><div style="font-size:12px;color:var(--text)">'+x[1]+'</div></div>';}).join('')+
+  '</div></div>'+
+  (g?'<div style="border-top:1px solid var(--border);padding-top:12px"><div style="font-size:10px;color:var(--text3);text-transform:uppercase;margin-bottom:8px">Academic</div>'+[['Assignments',g.assignments],['Project',g.project],['Presentation',g.presentation],['Assessment',g.assessment]].map(function(x){return'<div style="display:flex;align-items:center;gap:8px;margin-bottom:7px"><span style="font-size:12px;color:var(--text3);width:110px">'+x[0]+'</span><div class="pb" style="flex:1;margin:0"><div class="pf '+(x[1]>=80?'pfg':x[1]>=60?'pfb':'pfo')+'" style="width:'+x[1]+'%"></div></div><span style="font-size:12px;font-weight:500;width:30px;text-align:right">'+x[1]+'%</span></div>'}).join('')+'</div>':'')+
+  '<div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:flex;gap:6px;flex-wrap:wrap">'+
+  '<button class="btn btn-g btn-sm" onclick="closeMod();setTimeout(function(){mIDCard('+s.id+')},100)">&#x1FAA6; ID Card</button>'+
+  (isA()?'<button class="btn btn-g btn-sm" onclick="closeMod();setTimeout(function(){mEditStudent('+s.id+')},100)">&#x270E; Edit</button>':'')+
+  (isA()?'<button class="btn btn-d btn-sm" onclick="closeMod();setTimeout(function(){delStudent('+s.id+')},100)">Delete Student</button>':'')+'</div>',
+  'Close');
+}
+
+async function mAssignInstructor(stuId){
+  var instructors=(await sb.from('profiles').select('id,name,program_id,specialty').eq('role','instructor').order('name')).data||[];
+  var enrollments=(await sb.from('student_enrollments').select('*,programs(name,code)').eq('student_id',stuId)).data||[];
+  // Auto-create enrollment records if student has programs but no enrollments
+  if(!enrollments.length){
+    var stu=(await sb.from('students').select('program_id,program_ids').eq('id',stuId).single()).data;
+    if(stu){
+      var pids=stu.program_ids&&stu.program_ids.length?stu.program_ids:(stu.program_id?[stu.program_id]:[]);
+      if(pids.length){
+        var enrs=pids.map(function(pid){return{student_id:stuId,program_id:pid};});
+        await sb.from('student_enrollments').insert(enrs);
+        enrollments=(await sb.from('student_enrollments').select('*,programs(name,code)').eq('student_id',stuId)).data||[];
+      }
+    }
+  }
+  var progList=enrollments.map(function(e){return'<div style="margin-bottom:10px;padding:10px;background:var(--bg3);border-radius:8px"><div style="font-size:11px;font-weight:600;color:var(--text2);margin-bottom:6px">'+(e.programs?e.programs.name:'Program #'+e.program_id)+'</div><select class="fi" data-prog="'+e.program_id+'" style="margin:0"><option value="">— No Instructor —</option>'+instructors.map(function(ins){var label=ins.name+(ins.specialty?' ('+ins.specialty+')':'');return'<option value="'+ins.id+'"'+(ins.id===e.instructor_id?' selected':'')+'>'+label+'</option>';}).join('')+'</select></div>';}).join('');
+  if(!enrollments.length){
+    openModal('Assign Instructor','<div class="tip">This student has no programs assigned. Use Edit to add programs first.</div>','Close',null);
+    return;
+  }
+  openModal('Assign Instructor per Program',
+    '<div class="tip" style="margin-bottom:12px">Assign a different instructor for each program this student is enrolled in.</div>'+progList,
+    'Save Assignments',
+    async function(){
+      var sels=document.querySelectorAll('.mbody select[data-prog]');
+      for(var i=0;i<sels.length;i++){
+        var pid=parseInt(sels[i].getAttribute('data-prog'));
+        var instrId=sels[i].value||null;
+        await sb.from('student_enrollments').update({instructor_id:instrId}).eq('student_id',stuId).eq('program_id',pid);
+      }
+      navTo('students');
+    }
+  );
+}
+async function mEditStudent(id){
+  var s=(await sb.from('students').select('*').eq('id',id).single()).data;if(!s)return;
+  var progs=(await sb.from('programs').select('id,name')).data||[];
+  var curEnr=(await sb.from('student_enrollments').select('program_id').eq('student_id',id)).data||[];
+  var enrolledIds=curEnr.map(function(e){return e.program_id;});
+  // Fallback: if no enrollment records yet, use student's program_ids or program_id
+  if(!enrolledIds.length){enrolledIds=s.program_ids||(s.program_id?[s.program_id]:[]);}
+  function ev(v){return(v||'').toString().replace(/"/g,'&quot;');}
+  openModal('Edit Student \u2014 '+s.name,
+    '<div class="g2">'+
+    '<div class="frow"><label class="flb">Full Name</label><input class="fi" id="ES_NAME" value="'+ev(s.name)+'"></div>'+
+    '<div class="frow"><label class="flb">Phone</label><input class="fi" id="ES_PH" value="'+ev(s.phone)+'"></div>'+
+    '</div>'+
+    '<div class="frow"><label class="flb">Email</label><input class="fi" id="ES_EMAIL" type="email" value="'+ev(s.email)+'"></div>'+
+    '<div class="frow"><label class="flb">Programs / Classes <span style="font-size:10px;color:var(--accent)">Select all that apply</span></label>'+
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:6px;padding:10px;background:var(--bg3);border-radius:8px">'+
+    progs.map(function(p){return'<label style="display:flex;align-items:center;gap:7px;font-size:13px;cursor:pointer;padding:3px 0"><input type="checkbox" class="es-prog-cb" value="'+p.id+'"'+(enrolledIds.indexOf(p.id)>-1||enrolledIds.indexOf(String(p.id))>-1?' checked':'')+' style="accent-color:var(--accent);width:15px;height:15px"> '+p.name+'</label>';}).join('')+
+    '</div></div>'+
+    '<div class="frow"><label class="flb">Batch</label><input class="fi" id="ES_BATCH" value="'+ev(s.batch)+'"></div>'+
+    schedPickerHTML('ES_SCHED',s.class_schedule||'')+
+    '<div class="frow"><label class="flb">Address</label><textarea class="fi" id="ES_ADDR" rows="2" style="resize:vertical">'+ev(s.address)+'</textarea></div>'+
+    '<div style="font-size:11px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;margin:12px 0 4px;padding-top:10px;border-top:1px solid var(--border)">Guardian / Parent</div>'+
+    '<div class="frow"><label class="flb">Guardian Name</label><input class="fi" id="ES_GUARD" value="'+ev(s.guardian)+'"></div>'+
+    '<div class="g2">'+
+    '<div class="frow"><label class="flb">Guardian Email</label><input class="fi" id="ES_GUARD_E" type="email" value="'+ev(s.guardian_email)+'"></div>'+
+    '<div class="frow"><label class="flb">Guardian Phone</label><input class="fi" id="ES_GUARD_P" value="'+ev(s.guardian_phone)+'"></div>'+
+    '</div>'+
+    '<div class="tip" style="margin-top:10px">Use the <strong>Assign Instructor</strong> button (&#x1F464;) in the students list to set instructors per program.</div>',
+    'Save Changes',
+    async function(){
+      var checked=Array.from(document.querySelectorAll('.es-prog-cb:checked')).map(function(cb){return parseInt(cb.value);});
+      if(!checked.length){alert('Please select at least one program.');return;}
+      var esSchedVal=getSchedVal('ES_SCHED');
+      var upd={
+        name:(G('ES_NAME').value||'').trim(),
+        phone:(G('ES_PH').value||'').trim(),
+        email:(G('ES_EMAIL').value||'').trim(),
+        program_id:checked[0],
+        program_ids:checked,
+        batch:(G('ES_BATCH').value||'').trim(),
+        class_schedule:esSchedVal||null,
+        address:(G('ES_ADDR').value||'').trim(),
+        guardian:(G('ES_GUARD').value||'').trim(),
+        guardian_email:(G('ES_GUARD_E').value||'').trim(),
+        guardian_phone:(G('ES_GUARD_P').value||'').trim()
+      };
+      if(!upd.name){alert('Name is required.');return;}
+      await sb.from('students').update(upd).eq('id',id);
+      // Sync enrollment records: remove unchecked, add newly checked
+      var oldEnr=(await sb.from('student_enrollments').select('id,program_id').eq('student_id',id)).data||[];
+      var oldPids=oldEnr.map(function(e){return e.program_id;});
+      // Remove enrollments for unchecked programs
+      var toRemove=oldEnr.filter(function(e){return checked.indexOf(e.program_id)===-1;});
+      if(toRemove.length)await sb.from('student_enrollments').delete().in('id',toRemove.map(function(e){return e.id;}));
+      // Add enrollments for newly checked programs
+      var toAdd=checked.filter(function(pid){return oldPids.indexOf(pid)===-1;});
+      if(toAdd.length)await sb.from('student_enrollments').insert(toAdd.map(function(pid){return{student_id:id,program_id:pid};}));
+      navTo('students');
+    }
+  );
+}
+async function mDistributeStudents(){
+  var progs=(await sb.from('programs').select('id,name')).data||[];
+  var instructors=(await sb.from('profiles').select('id,name,specialty').eq('role','instructor').order('name')).data||[];
+  openModal('Distribute Students to Instructors',
+    '<div class="tip" style="margin-bottom:12px">Select a program and bulk-assign enrolled students to an instructor.</div>'+
+    '<div class="frow"><label class="flb">Program</label>'+
+    '<select class="fi" id="DS_PROG"><option value="">— Select Program —</option>'+progs.map(function(p){return'<option value="'+p.id+'">'+p.name+'</option>';}).join('')+'</select></div>'+
+    '<div class="frow"><label class="flb">Assign to Instructor</label>'+
+    '<select class="fi" id="DS_INSTR"><option value="">— Select Instructor —</option>'+instructors.map(function(ins){var label=ins.name+(ins.specialty?' ('+ins.specialty+')':'');return'<option value="'+ins.id+'">'+label+'</option>';}).join('')+'</select></div>'+
+    '<div class="frow"><label class="flb">Which Students?</label>'+
+    '<select class="fi" id="DS_SCOPE"><option value="unassigned">Only unassigned (in this program)</option><option value="all">All enrolled in this program</option></select></div>',
+    'Distribute',
+    async function(){
+      var progId=parseInt(G('DS_PROG').value)||null;
+      var instrId=(G('DS_INSTR').value)||null;
+      var scope=G('DS_SCOPE').value;
+      if(!progId){alert('Please select a program.');return;}
+      if(!instrId){alert('Please select an instructor.');return;}
+      var q=sb.from('student_enrollments').select('id,instructor_id').eq('program_id',progId);
+      if(scope==='unassigned')q=q.is('instructor_id',null);
+      var enrs=(await q).data||[];
+      if(!enrs.length){alert('No enrollment records found matching your criteria.');return;}
+      var ids=enrs.map(function(e){return e.id;});
+      await sb.from('student_enrollments').update({instructor_id:instrId}).in('id',ids);
+      navTo('students');
+      setTimeout(function(){sok('AMSG','\u2705 '+ids.length+' student(s) assigned successfully!');},200);
+    }
+  );
+}
+
+async function mAddGrade(){
+  var q=sb.from('students').select('id,name').order('name');
+  if(isI())q=q.eq('instructor_id',CU.id);
+  var stu=(await q).data||[];
+  openModal('Record / Update Grade',
+  '<div class="frow"><label class="flb">Student</label><select class="fi" id="GS">'+stu.map(function(s){return'<option value="'+s.id+'">'+s.name+'</option>'}).join('')+'</select></div>'+
+  '<div class="g2">'+['Assignments','Project','Presentation','Assessment'].map(function(k,i){return'<div class="frow"><label class="flb">'+k+' (%)</label><input class="fi" id="G'+i+'" type="number" min="0" max="100" placeholder="0-100"></div>'}).join('')+'</div>',
+  'Save Grades',async function(){
+    var sid=parseInt(G('GS').value);
+    await sb.from('grades').upsert({student_id:sid,assignments:parseInt(G('G0').value)||0,project:parseInt(G('G1').value)||0,presentation:parseInt(G('G2').value)||0,assessment:parseInt(G('G3').value)||0,recorded_by:CU.id},{onConflict:'student_id'});
+    navTo('progress');
+  });
+}
+
+async function mAddExp(){
+  openModal('Add Expense',
+  '<div class="frow"><label class="flb">Title</label><input class="fi" id="ET" placeholder="e.g. Electricity Bill"></div>'+
+  '<div class="g2"><div class="frow"><label class="flb">Category</label><select class="fi" id="EC">'+ECATS.map(function(c){return'<option>'+c+'</option>'}).join('')+'</select></div><div class="frow"><label class="flb">Amount (&#x20a6;)</label><input class="fi" id="EA" type="number" placeholder="0"></div></div>'+
+  '<div class="g2"><div class="frow"><label class="flb">Date</label><input class="fi" id="ED" type="date" value="'+new Date().toISOString().split('T')[0]+'"></div><div class="frow"><label class="flb">Paid By</label><input class="fi" id="EB" value="'+((CP&&CP.name||'Admin').split(' ')[0])+'"></div></div>'+
+  '<div class="frow"><label class="flb">Note</label><input class="fi" id="EN" placeholder="Optional note"></div>'+
+  '<div class="frow"><label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="ER"> <span style="font-size:13px;color:var(--text2)">Recurring monthly expense</span></label></div>',
+  'Add Expense',async function(){
+    var title=G('ET').value;if(!title)return;
+    await sb.from('expenses').insert({title:title,category:G('EC').value||'Other',amount:parseFloat(G('EA').value)||0,date:G('ED').value,paid_by:G('EB').value||'',note:G('EN').value||'',recurring:G('ER').checked||false,recorded_by:CU.id});
+    navTo('expenses');
+  });
+}
+
+
+async function mWeeklyRecord(){
+  var stuQ=sb.from('students').select('id,name').order('name');
+  if(isI()){var _myIds=await getMyStudentIds();if(_myIds&&_myIds.length)stuQ=stuQ.in('id',_myIds);else if(_myIds)stuQ=stuQ.eq('id',-1);}
+  var stu=(await stuQ).data||[];
+  var today=new Date();
+  var mon=new Date(today);mon.setDate(today.getDate()-today.getDay()+1);
+  var monStr=mon.toISOString().split('T')[0];
+  var wkNum=Math.ceil((((mon-(new Date(mon.getFullYear(),0,1)))/86400000)+1)/7);
+  function wScoreFields(type){
+    if(type==='weekly_arabic') return '<div class="frow"><label class="flb">Weekly Test (%)</label><input class="fi" id="WF_WT" type="number" min="0" max="100" placeholder="0-100"></div>';
+    return '<div class="g2"><div class="frow"><label class="flb">Assignment 1 (%)</label><input class="fi" id="WF_A1" type="number" min="0" max="100" placeholder="0-100"></div>'+
+    '<div class="frow"><label class="flb">Assignment 2 (%)</label><input class="fi" id="WF_A2" type="number" min="0" max="100" placeholder="0-100"></div></div>'+
+    '<div class="frow"><label class="flb">Weekly Challenge (%)</label><input class="fi" id="WF_WC" type="number" min="0" max="100" placeholder="0-100"></div>';
+  }
+  openModal('Add Weekly Record',
+  '<div class="g2">'+
+  '<div class="frow"><label class="flb">Program Type</label><select class="fi" id="WTYPE" onchange="H(\'WSCORE_AREA\',window._wScoreFields(this.value))"><option value="weekly_tech">&#x1F4BB; Tech</option><option value="weekly_arabic">&#x1F4D6; Arabic</option></select></div>'+
+  '<div class="frow"><label class="flb">Student</label><select class="fi" id="WSTU">'+stu.map(function(s){return'<option value="'+s.id+'">'+s.name+'</option>'}).join('')+'</select></div>'+
+  '</div>'+
+  '<div class="g2">'+
+  '<div class="frow"><label class="flb">Week Label</label><input class="fi" id="WLBL" value="Week '+wkNum+'" placeholder="e.g. Week 1"></div>'+
+  '<div class="frow"><label class="flb">Week Start (Monday)</label><input class="fi" id="WDATE" type="date" value="'+monStr+'"></div>'+
+  '</div>'+
+  '<div id="WSCORE_AREA">'+wScoreFields('weekly_tech')+'</div>'+
+  '<div class="frow"><label class="flb">Note (optional)</label><input class="fi" id="WNOTE" placeholder="e.g. Missed test, medical"></div>',
+  'Save Record', async function(){
+    var tbl=G('WTYPE').value;
+    var sid=parseInt(G('WSTU').value);
+    var lbl=G('WLBL').value||'Week';
+    var wdate=G('WDATE').value;
+    var note=G('WNOTE').value||'';
+    if(!sid||!wdate)return;
+    var rec={student_id:sid,week_label:lbl,week_start:wdate,note:note,recorded_by:CU.id};
+    if(tbl==='weekly_tech'){
+      rec.assignment1=parseInt(G('WF_A1').value)||0;
+      rec.assignment2=parseInt(G('WF_A2').value)||0;
+      rec.weekly_challenge=parseInt(G('WF_WC').value)||0;
+    }else{
+      rec.weekly_test=parseInt(G('WF_WT').value)||0;
+    }
+    var ur=await sb.from(tbl).upsert(rec,{onConflict:'student_id,week_start'});
+    if(ur.error){alert('Error saving: '+ur.error.message);return;}
+    closeMod();
+    if(window._renderProgress)window._renderProgress();
+  });
+  window._wScoreFields=wScoreFields;
+}
+
+async function mEditWeekly(sid, type){
+  var tbl=type==='tech'?'weekly_tech':'weekly_arabic';
+  var isTech=type==='tech';
+  var recs=(await sb.from(tbl).select('*').eq('student_id',sid).order('week_start')).data||[];
+  var stu=(await sb.from('students').select('name').eq('id',sid).single()).data;
+  var sname=stu?stu.name:'Student';
+  var today=new Date();
+  var mon=new Date(today);mon.setDate(today.getDate()-today.getDay()+1);
+  var wkNum=Math.ceil((((mon-(new Date(mon.getFullYear(),0,1)))/86400000)+1)/7);
+  function scC(v){return v>=70?'var(--green)':v>=50?'var(--yellow)':'var(--red)';}
+  var recRows='';
+  if(recs.length){
+    if(isTech){
+      recRows='<table><thead><tr><th>Week</th><th>Date</th><th>A1%</th><th>A2%</th><th>WC%</th><th>Avg</th><th>Note</th><th></th></tr></thead><tbody>'+
+      recs.map(function(r){var a1=r.assignment1||0,a2=r.assignment2||0,wc=r.weekly_challenge||0;var av=Math.round((a1+a2+wc)/3);return'<tr>'+
+      '<td class="tdm">'+r.week_label+'</td><td style="font-size:11px">'+r.week_start+'</td>'+
+      '<td style="text-align:center;color:'+scC(a1)+'">'+a1+'</td>'+
+      '<td style="text-align:center;color:'+scC(a2)+'">'+a2+'</td>'+
+      '<td style="text-align:center;color:'+scC(wc)+'">'+wc+'</td>'+
+      '<td style="text-align:center;font-weight:600">'+av+'%</td>'+
+      '<td style="font-size:11px;color:var(--text3)">'+(r.note||'')+'</td>'+
+      '<td><button class="btn btn-d btn-sm" onclick="delWeekly('+r.id+',&quot;'+tbl+'&quot;,'+sid+',&quot;'+type+'&quot;)">&#x1F5D1;</button></td></tr>';}).join('')+'</tbody></table>';
+    }else{
+      recRows='<table><thead><tr><th>Week</th><th>Date</th><th>Test%</th><th>Note</th><th></th></tr></thead><tbody>'+
+      recs.map(function(r){var wt=r.weekly_test||0;return'<tr>'+
+      '<td class="tdm">'+r.week_label+'</td><td style="font-size:11px">'+r.week_start+'</td>'+
+      '<td style="text-align:center;color:'+scC(wt)+'">'+wt+'</td>'+
+      '<td style="font-size:11px;color:var(--text3)">'+(r.note||'')+'</td>'+
+      '<td><button class="btn btn-d btn-sm" onclick="delWeekly('+r.id+',&quot;'+tbl+'&quot;,'+sid+',&quot;'+type+'&quot;)">&#x1F5D1;</button></td></tr>';}).join('')+'</tbody></table>';
+    }
+  }else{recRows='<div class="empty" style="padding:12px">No records yet.</div>';}
+  var scoreFields=isTech?
+    '<div class="g2"><div class="frow"><label class="flb">Assignment 1 %</label><input class="fi" id="EW_A1" type="number" min="0" max="100" placeholder="0-100"></div>'+
+    '<div class="frow"><label class="flb">Assignment 2 %</label><input class="fi" id="EW_A2" type="number" min="0" max="100" placeholder="0-100"></div></div>'+
+    '<div class="frow"><label class="flb">Weekly Challenge %</label><input class="fi" id="EW_WC" type="number" min="0" max="100" placeholder="0-100"></div>':
+    '<div class="frow"><label class="flb">Weekly Test %</label><input class="fi" id="EW_WT" type="number" min="0" max="100" placeholder="0-100"></div>';
+  openModal('Edit Weekly Records \u2014 '+sname,
+  '<div style="margin-bottom:12px;font-size:12px;color:var(--text3)">'+
+  (isTech?'&#x1F4BB; Tech Program':'&#x1F4D6; Arabic Program')+
+  ' | Add new week or edit existing below</div>'+
+  '<div style="overflow-x:auto;margin-bottom:14px">'+recRows+'</div>'+
+  '<div style="border-top:1px solid var(--border);padding-top:12px"><div style="font-size:12px;font-weight:600;margin-bottom:10px;color:var(--text2)">+ Add New Week</div>'+
+  '<div class="g2">'+
+  '<div class="frow"><label class="flb">Week Label</label><input class="fi" id="EW_LBL" value="Week '+wkNum+'"></div>'+
+  '<div class="frow"><label class="flb">Week Start</label><input class="fi" id="EW_DATE" type="date" value="'+mon.toISOString().split('T')[0]+'"></div>'+
+  '</div>'+scoreFields+
+  '<div class="frow"><label class="flb">Note</label><input class="fi" id="EW_NOTE" placeholder="Optional"></div></div>',
+  'Add Week', async function(){
+    var wdate=G('EW_DATE').value;
+    if(!wdate)return;
+    var rec={student_id:sid,week_label:G('EW_LBL').value||'Week',week_start:wdate,note:G('EW_NOTE').value||'',recorded_by:CU.id};
+    if(isTech){
+      rec.assignment1=parseInt(G('EW_A1').value)||0;
+      rec.assignment2=parseInt(G('EW_A2').value)||0;
+      rec.weekly_challenge=parseInt(G('EW_WC').value)||0;
+    }else{
+      rec.weekly_test=parseInt(G('EW_WT').value)||0;
+    }
+    var ur=await sb.from(tbl).upsert(rec,{onConflict:'student_id,week_start'});
+    if(ur.error){alert('Error saving: '+ur.error.message);return;}
+    closeMod();
+    if(window._renderProgress)window._renderProgress();
+  });
+}
+
+async function delWeekly(id,tbl,sid,type){
+  if(!confirm('Delete this weekly record?'))return;
+  await sb.from(tbl).delete().eq('id',id);
+  closeMod();
+  setTimeout(function(){mEditWeekly(sid,type);},200);
+}
+
+// === OTP LOGIN VERIFICATION ===
+async function doLoginOTP(){
+  var cfg=await getNotifCfg();
+  var hasSMS=!!cfg.termii_key,hasEml=!!(cfg.emailjs_key&&cfg.emailjs_service&&cfg.emailjs_template);
+  if(!hasSMS&&!hasEml){renderApp();return;} // no providers — skip OTP
+  var stu=(await sb.from('students').select('email,phone').eq('user_id',CU.id).maybeSingle()).data;
+  var code=String(Math.floor(100000+Math.random()*900000));
+  _OTP={code:code,expires:Date.now()+10*60*1000};
+  var sent=false,sentTo='';
+  // Try email first
+  if(hasEml&&stu&&stu.email){
+    try{
+      await ensureEJS();
+      await window.emailjs.send(cfg.emailjs_service,cfg.emailjs_template,{to_email:stu.email,student_name:(CP&&CP.name)||'Student',message:'Your Atibyan Tech Academy login verification code is: '+code+'\n\nThis code expires in 10 minutes. Do not share it with anyone.'},cfg.emailjs_key);
+      sent=true;sentTo='email ('+stu.email.replace(/(.{2}).*(@.*)/,'$1\u2022\u2022\u2022$2')+')';
+    }catch(e){console.error('OTP email error',e);}
+  }
+  // Fallback to SMS
+  if(!sent&&hasSMS&&stu&&stu.phone){
+    try{
+      await fetch('https://api.ng.termii.com/api/sms/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({to:stu.phone,from:cfg.termii_sender||'Atibyan',sms:'Atibyan Tech Academy: Your login code is '+code+'. Expires in 10 minutes.',type:'plain',channel:'generic',api_key:cfg.termii_key})});
+      sent=true;sentTo='SMS ('+stu.phone.slice(0,4)+'\u2022\u2022\u2022\u2022'+stu.phone.slice(-3)+')';
+    }catch(e){console.error('OTP SMS error',e);}
+  }
+  if(!sent){renderApp();return;} // delivery failed — fail open
+  renderOTPScreen(sentTo);
+}
+
+function renderOTPScreen(sentTo){
+  G('R').innerHTML='<div class="wrap ani"><div class="box">'+
+    '<div class="box-head">'+
+    '<div class="logo" style="font-size:22px">&#x1F510;</div>'+
+    '<div style="font-size:17px;font-weight:700;margin-top:4px">Verify Your Login</div>'+
+    '<div style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-top:2px">Two-Step Verification</div>'+
+    '</div>'+
+    '<div class="abody">'+
+    '<div class="info-box" style="margin-bottom:18px">A 6-digit verification code was sent to your <strong>'+sentTo+'</strong>. Enter it below to sign in.</div>'+
+    '<div id="OTPMSG"></div>'+
+    '<div class="frow">'+
+    '<label class="flb">Verification Code</label>'+
+    '<input class="fi" id="OTP_INP" type="text" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="one-time-code" style="font-size:26px;letter-spacing:10px;text-align:center;padding:14px" onkeydown="if(event.key===\'Enter\')verifyOTP()">'+
+    '</div>'+
+    '<button class="fbtn" style="margin-top:14px" onclick="verifyOTP()">Verify &amp; Sign In</button>'+
+    '<div class="aalt" style="margin-top:14px"><span onclick="sb.auth.signOut()">\u2190 Back to Login</span></div>'+
+    '</div></div></div>';
+  setTimeout(function(){var i=G('OTP_INP');if(i)i.focus();},150);
+}
+
+function verifyOTP(){
+  var entered=(G('OTP_INP').value||'').trim();
+  if(!_OTP){renderApp();return;}
+  if(Date.now()>_OTP.expires){
+    H('OTPMSG','<div class="merr">Code expired. <span style="cursor:pointer;text-decoration:underline" onclick="sb.auth.signOut()">Sign in again</span> to request a new one.</div>');
+    return;
+  }
+  if(entered===_OTP.code){_OTP=null;renderApp();}
+  else{H('OTPMSG','<div class="merr">Incorrect code. Please try again.</div>');G('OTP_INP').value='';G('OTP_INP').focus();}
+}
+
+// === CHANGE USER ROLE ===
+async function mChangeRole(uid,cur,name){
+  var progs=(await sb.from('programs').select('id,name')).data||[];
+  var curProf=(await sb.from('profiles').select('program_id,program_ids,specialty').eq('id',uid).maybeSingle()).data||{};
+  var curIds=curProf.program_ids||(curProf.program_id?[curProf.program_id]:[]);
+  openModal('Change Role \u2014 '+name,
+    '<div style="display:flex;align-items:center;gap:8px;margin-bottom:14px">'+
+    '<div style="font-size:12px;color:var(--text3)">Current role:</div>'+
+    bdg(cur==='admin'?'bo':cur==='instructor'?'bb':'bg',cur)+
+    '</div>'+
+    '<div class="frow"><label class="flb">Assign New Role</label>'+
+    '<select class="fi" id="NR_SEL" onchange="toggleInstructorFields()">'+
+    ['student','instructor','admin'].map(function(r){return'<option value="'+r+'"'+(r===cur?' selected':'')+'>'+r.charAt(0).toUpperCase()+r.slice(1)+'</option>';}).join('')+
+    '</select></div>'+
+    '<div id="INSTRUCTOR_FIELDS" style="display:'+(cur==='instructor'?'block':'none')+'">'+
+    '<div class="frow"><label class="flb">Programs / Courses <span style="font-size:10px;color:var(--text3)">(select all that apply)</span></label>'+
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px;padding:10px;background:var(--bg3);border-radius:8px">'+
+    progs.map(function(p){return'<label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer"><input type="checkbox" name="NR_PROG_CB" value="'+p.id+'"'+(curIds.indexOf(p.id)>-1||curIds.indexOf(String(p.id))>-1?' checked':'')+' style="accent-color:var(--accent)"> '+p.name+'</label>';}).join('')+
+    '</div></div>'+
+    '<div class="frow"><label class="flb">Specialty <span style="font-size:10px;color:var(--text3)">(e.g. Frontend, Backend, Quran)</span></label>'+
+    '<input class="fi" id="NR_SPEC" placeholder="e.g. Frontend Development" value="'+(curProf.specialty||'')+'"></div>'+
+    '</div>'+
+    '<div class="tip" style="margin-top:10px">The change takes effect the next time this user logs in.</div>',
+    'Save Role',
+    async function(){
+      var nr=G('NR_SEL').value;
+      var upd={role:nr};
+      if(nr==='instructor'){
+        var checked=Array.from(document.querySelectorAll('input[name="NR_PROG_CB"]:checked')).map(function(cb){return parseInt(cb.value);});
+        if(!checked.length){alert('Please select at least one program for this instructor.');return;}
+        upd.program_ids=checked;
+        upd.program_id=checked[0];
+        upd.specialty=(G('NR_SPEC').value||'').trim()||null;
+        // Remove from students table if they had a student record
+        await sb.from('students').delete().eq('user_id',uid);
+      } else {
+        upd.program_id=null;
+        upd.program_ids=null;
+        upd.specialty=null;
+      }
+      await sb.from('profiles').update(upd).eq('id',uid);
+      pUsers();
+    }
+  );
+}
+function toggleInstructorFields(){
+  var v=G('NR_SEL')?G('NR_SEL').value:'';
+  var f=G('INSTRUCTOR_FIELDS');
+  if(f)f.style.display=(v==='instructor')?'block':'none';
+}
+
+// === SELF-SERVICE ID CARD (student / instructor / admin) ===
+async function mMyIDCard(){
+  var yr=new Date().getFullYear();
+  var ini=ini2((CP&&CP.name)||'?');
+  var r=role();
+  // Students: delegate to the existing mIDCard which uses the students table
+  if(r==='student'){
+    var stu=(await sb.from('students').select('id').eq('user_id',CU.id).maybeSingle()).data;
+    if(stu){mIDCard(stu.id);return;}
+  }
+  // Instructor / Admin: build card from profiles data
+  var accent=r==='admin'?'#27AE60':'#58A6FF';
+  var grad=r==='admin'?'#27AE60,#D4A017':'#58A6FF,#39D3BB';
+  var roleLabel=r==='admin'?'Administrator':'Instructor';
+  var staffPhoto=(CP&&CP.photo_url)||null;
+  // Derive a stable 4-digit ID from the UUID
+  var uid=CU.id.replace(/-/g,'');
+  var num=uid.split('').reduce(function(a,c){return a+parseInt(c,16);},0)%10000;
+  var cardId=(r==='admin'?'ATD':'ATI')+'-'+String(num).padStart(4,'0');
+  var photoEl=photoOrIni(staffPhoto,ini,56,grad);
+  var cardHtml='<div id="IDCARD" style="width:320px;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.25);font-family:Segoe UI,system-ui,sans-serif;margin:0 auto">'+
+    '<div style="background:'+accent+';padding:12px 14px;display:flex;align-items:center;justify-content:space-between">'+
+    '<div style="display:flex;align-items:center;gap:8px">'+
+    '<div style="width:28px;height:28px;background:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11px;color:'+accent+'">AT</div>'+
+    '<div><div style="color:#fff;font-weight:700;font-size:11px">Atibyan Tech Academy</div>'+
+    '<div style="color:rgba(255,255,255,.8);font-size:8px;text-transform:uppercase;letter-spacing:.5px">'+roleLabel+' ID Card</div>'+
+    '</div></div><div style="color:rgba(255,255,255,.8);font-size:9px">'+yr+'</div></div>'+
+    '<div style="padding:14px;background:#fff;display:flex;gap:12px;align-items:center">'+
+    photoEl+
+    '<div style="flex:1">'+
+    '<div style="font-size:14px;font-weight:700;color:#111;margin-bottom:2px">'+((CP&&CP.name)||'')+'</div>'+
+    '<div style="font-size:9px;color:#888;margin-bottom:6px">'+CU.email+'</div>'+
+    '<div style="display:flex;gap:6px">'+
+    '<div style="background:#f5f5f5;border-radius:4px;padding:4px 6px"><div style="font-size:7px;color:#aaa;text-transform:uppercase">Role</div>'+
+    '<div style="font-size:9.5px;font-weight:600;color:'+accent+'">'+roleLabel+'</div></div>'+
+    '<div style="background:#f5f5f5;border-radius:4px;padding:4px 6px"><div style="font-size:7px;color:#aaa;text-transform:uppercase">Phone</div>'+
+    '<div style="font-size:9.5px;font-weight:600;color:#333">'+((CP&&CP.phone)||'\u2014')+'</div></div>'+
+    '</div></div></div>'+
+    '<div style="background:#f8f9fa;border-top:1px solid #eee;padding:8px 14px;display:flex;justify-content:space-between;align-items:center">'+
+    '<div><div style="font-size:7px;color:#aaa;text-transform:uppercase">Staff ID</div>'+
+    '<div style="font-size:11px;font-weight:700;color:'+accent+';font-family:monospace">'+cardId+'</div></div>'+
+    '<div style="text-align:right"><div style="font-size:7px;color:#aaa;text-transform:uppercase">Status</div>'+
+    '<div style="font-size:9px;font-weight:600;color:#3FB950">ACTIVE</div></div>'+
+    '</div></div>';
+  window._idcard={html:cardHtml,name:(CP&&CP.name)||'staff'};
+  openModal('My ID Card',
+    cardHtml+
+    '<div style="display:flex;gap:8px;justify-content:center;margin-top:12px">'+
+    '<button class="btn btn-p btn-sm" onclick="downloadIDCard(this)">&#x2B07; Download PNG</button>'+
+    '<button class="btn btn-g btn-sm" onclick="printIDCard()">&#x1F5A8; Print</button>'+
+    '</div>',
+    'Close');
+}
+
+// === PDF EXPORT ===
+async function exportPDF(type,btn){
+  if(btn){btn.textContent='Generating\u2026';btn.disabled=true;}
+  try{
+    await ensureJsPDF();
+    var {jsPDF}=window.jspdf;
+    var doc=new jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
+    var today=new Date().toLocaleDateString('en-GB');
+    doc.setFillColor(255,107,53);doc.rect(0,0,297,18,'F');
+    doc.setTextColor(255,255,255);doc.setFontSize(13);doc.setFont('helvetica','bold');
+    var rtitles={students:'Student Report',payments:'Payment Report',attendance:'Attendance Report',grades:'Grades Report',expenses:'Expense Report',financial:'Financial Summary'};
+    doc.text('Atibyan Tech Academy \u2014 '+(rtitles[type]||type),148.5,12,{align:'center'});
+    doc.setFontSize(8);doc.setFont('helvetica','normal');doc.text('Generated: '+today,285,12,{align:'right'});
+    doc.setTextColor(0,0,0);
+    var head,body;
+    if(type==='students'){
+      var d=(await sb.from('students').select('*,programs(name)')).data||[];
+      head=[['#','Name','Email','Phone','Program','Batch','Status','Total Fee','Paid','Balance']];
+      body=d.map(function(s,i){return[i+1,s.name,s.email||'',s.phone||'',(s.programs&&s.programs.name)||'',s.batch||'',s.status,'\u20a6'+Math.round(s.total_fee||0).toLocaleString(),'\u20a6'+Math.round(s.paid||0).toLocaleString(),'\u20a6'+Math.round((s.total_fee||0)-(s.paid||0)).toLocaleString()];});
+    }else if(type==='payments'){
+      var d=(await sb.from('payments').select('*,students(name)').order('date',{ascending:false})).data||[];
+      head=[['#','Student','Amount','Date','Method','Note']];
+      body=d.map(function(p,i){return[i+1,(p.students&&p.students.name)||'','\u20a6'+Math.round(p.amount||0).toLocaleString(),p.date||'',p.method||'',p.note||''];});
+    }else if(type==='attendance'){
+      var d=(await sb.from('attendance').select('*,students(name)').order('date',{ascending:false})).data||[];
+      head=[['#','Student','Date','Status']];
+      body=d.map(function(a,i){return[i+1,(a.students&&a.students.name)||'',a.date||'',a.status||''];});
+    }else if(type==='grades'){
+      var d=(await sb.from('grades').select('*,students(name,programs(code))')).data||[];
+      head=[['#','Student','Program','Assignments','Project','Presentation','Assessment','Average']];
+      body=d.map(function(g,i){var a=avg({a:g.assignments,b:g.project,c:g.presentation,d:g.assessment});return[i+1,(g.students&&g.students.name)||'',(g.students&&g.students.programs&&g.students.programs.code)||'',g.assignments+'%',g.project+'%',g.presentation+'%',g.assessment+'%',a+'%'];});
+    }else if(type==='expenses'){
+      var d=(await sb.from('expenses').select('*').order('date',{ascending:false})).data||[];
+      head=[['#','Title','Category','Amount','Date','Recurring','Note']];
+      body=d.map(function(e,i){return[i+1,e.title||'',e.category||'','\u20a6'+Math.round(e.amount||0).toLocaleString(),e.date||'',e.recurring?'Yes':'No',e.note||''];});
+    }else{
+      var sd=(await sb.from('students').select('paid,total_fee')).data||[];
+      var ed=(await sb.from('expenses').select('amount')).data||[];
+      var rv=sd.reduce(function(x,s){return x+(s.paid||0);},0),ex=ed.reduce(function(x,e){return x+(e.amount||0);},0);
+      head=[['Metric','Amount']];
+      body=[['Revenue','\u20a6'+Math.round(rv).toLocaleString()],['Expenses','\u20a6'+Math.round(ex).toLocaleString()],['Net Profit','\u20a6'+Math.round(rv-ex).toLocaleString()],['Outstanding','\u20a6'+Math.round(sd.reduce(function(x,s){return x+((s.total_fee||0)-(s.paid||0));},0)).toLocaleString()]];
+    }
+    doc.autoTable({startY:22,head:head,body:body,theme:'grid',headStyles:{fillColor:[255,107,53],textColor:[255,255,255],fontStyle:'bold',fontSize:8},bodyStyles:{fontSize:7.5},alternateRowStyles:{fillColor:[250,250,252]},margin:{left:8,right:8}});
+    doc.save(type+'-report-'+new Date().toISOString().split('T')[0]+'.pdf');
+  }catch(e){alert('PDF error: '+e.message);}
+  if(btn){btn.textContent='PDF';btn.disabled=false;}
+}
+
+// === STUDENT ID CARD ===
+async function mIDCard(sid){
+  var s=(await sb.from('students').select('*,programs(name,code,color)').eq('id',sid).single()).data;
+  if(!s)return;
+  // Check profiles table for photo if student record has none
+  if(!s.photo_url&&s.user_id){
+    var pf=(await sb.from('profiles').select('photo_url').eq('id',s.user_id).maybeSingle()).data;
+    if(pf&&pf.photo_url)s.photo_url=pf.photo_url;
+  }
+  var pc=s.programs,ini=ini2(s.name),cardId='ATA-'+String(s.id).padStart(4,'0'),yr=new Date().getFullYear();
+  var photoEl=photoOrIni(s.photo_url,ini,56,'#27AE60,#D4A017');
+  var cardHtml='<div id="IDCARD" style="width:320px;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.25);font-family:Segoe UI,system-ui,sans-serif;margin:0 auto">'+
+    '<div style="background:linear-gradient(135deg,#27AE60,#1E8449);padding:12px 14px;display:flex;align-items:center;justify-content:space-between">'+
+    '<div style="display:flex;align-items:center;gap:8px">'+
+    '<div style="width:28px;height:28px;background:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11px;color:#27AE60">AT</div>'+
+    '<div><div style="color:#fff;font-weight:700;font-size:11px">Atibyan Tech Academy</div><div style="color:rgba(255,255,255,.85);font-size:8px;text-transform:uppercase;letter-spacing:.5px">Student ID Card</div></div></div>'+
+    '<div style="color:rgba(255,255,255,.8);font-size:9px">'+yr+'</div></div>'+
+    '<div style="padding:14px;background:#fff;display:flex;gap:12px;align-items:center">'+
+    photoEl+
+    '<div style="flex:1"><div style="font-size:14px;font-weight:700;color:#111;margin-bottom:2px">'+s.name+'</div>'+
+    '<div style="font-size:9px;color:#888;margin-bottom:6px">'+(s.email||'')+'</div>'+
+    '<div style="display:flex;gap:6px;flex-wrap:wrap">'+
+    '<div style="background:linear-gradient(135deg,#e8f5e9,#f1f8e9);border:1px solid #c8e6c9;border-radius:4px;padding:4px 6px;flex:1;min-width:0"><div style="font-size:7px;color:#888;text-transform:uppercase">Program</div><div style="font-size:9px;font-weight:600;color:#1E8449;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+(pc?pc.name:'\u2014')+'</div></div>'+
+    '<div style="background:linear-gradient(135deg,#FFF8E1,#FFF3CD);border:1px solid #F0E68C;border-radius:4px;padding:4px 6px"><div style="font-size:7px;color:#888;text-transform:uppercase">Batch</div><div style="font-size:9.5px;font-weight:600;color:#B8860B">'+(s.batch||'\u2014')+'</div></div>'+
+    '</div></div></div>'+
+    '<div style="background:linear-gradient(135deg,#f0faf3,#f8fdf5);border-top:1px solid #c8e6c9;padding:8px 14px;display:flex;justify-content:space-between;align-items:center">'+
+    '<div><div style="font-size:7px;color:#888;text-transform:uppercase">Student ID</div><div style="font-size:11px;font-weight:700;color:#27AE60;font-family:monospace">'+cardId+'</div></div>'+
+    '<div style="text-align:right"><div style="font-size:7px;color:#888;text-transform:uppercase">Status</div><div style="font-size:9px;font-weight:600;color:'+(s.status==='active'?'#27AE60':'#F85149')+'">'+s.status.toUpperCase()+'</div></div>'+
+    '</div></div>';
+  window._idcard={html:cardHtml,name:s.name};
+  openModal('Student ID Card',
+    cardHtml+
+    '<div style="display:flex;gap:8px;justify-content:center;margin-top:12px">'+
+    '<button class="btn btn-p btn-sm" onclick="downloadIDCard(this)">&#x2B07; Download PNG</button>'+
+    '<button class="btn btn-g btn-sm" onclick="printIDCard()">&#x1F5A8; Print</button>'+
+    '</div>',
+    'Close');
+}
+async function downloadIDCard(btn){
+  await ensureH2C();
+  var card=G('IDCARD');if(!card)return;
+  if(btn){btn.textContent='Saving\u2026';btn.disabled=true;}
+  html2canvas(card,{scale:2,backgroundColor:'#fff'}).then(function(canvas){
+    var a=document.createElement('a');
+    a.download='id-'+(window._idcard&&window._idcard.name||'student').replace(/\s+/g,'-').toLowerCase()+'.png';
+    a.href=canvas.toDataURL('image/png');a.click();
+    if(btn){btn.textContent='\u2B07 Download PNG';btn.disabled=false;}
+  });
+}
+function printIDCard(){
+  if(!window._idcard)return;
+  var w=window.open('','_blank','width=440,height=320');
+  w.document.write('<!DOCTYPE html><html><head><title>ID Card</title><style>body{margin:20px;display:flex;align-items:center;justify-content:center;background:#e0e0e0}@media print{body{margin:0;background:#fff}@page{size:86mm 54mm;margin:3mm}}</style></head><body>'+window._idcard.html+'<scr'+'ipt>window.onload=function(){window.print();window.close();}<\/script></body></html>');
+  w.document.close();
+}
+
+// === CSV IMPORT ===
+async function mImportStudents(){
+  var progs=(await sb.from('programs').select('id,name')).data||[];
+  window._impProgs=progs;
+  openModal('Import Students via CSV',
+    '<div class="info-box" style="margin-bottom:12px">CSV columns: <strong>name</strong> (required), email, phone, program_name, batch, guardian, total_fee, paid. First row must be headers.</div>'+
+    '<button class="btn btn-g btn-sm" onclick="dlImportTpl()" style="margin-bottom:12px">&#x2B07; Download Template</button>'+
+    '<div class="frow"><label class="flb">Select CSV File</label>'+
+    '<input class="fi" id="CSV_FILE" type="file" accept=".csv" style="padding:6px" onchange="prevImport(this)"></div>'+
+    '<div id="IMP_PREV"></div>',
+    'Import Students',
+    async function(){await doImport(progs);}
+  );
+}
+function dlImportTpl(){
+  var csv='name,email,phone,program_name,batch,guardian,total_fee,paid\nAhmad Musa,ahmad@email.com,08012345678,Full Stack Web Dev,Batch 3,Musa Ibrahim,200000,50000';
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='students-import-template.csv';a.click();
+}
+function prevImport(inp){
+  var file=inp.files[0];if(!file)return;
+  var reader=new FileReader();
+  reader.onload=function(e){
+    var rows=parseCSV(e.target.result);window._impRows=rows;
+    if(!rows.length){H('IMP_PREV','<div class="merr">No data rows found in CSV.</div>');return;}
+    var progs=window._impProgs||[];var pmap={};progs.forEach(function(p){pmap[p.name.toLowerCase()]=p.id;});
+    var html='<div style="margin-top:12px;font-size:12px;color:var(--text2);margin-bottom:6px">Found <strong>'+rows.length+' rows</strong>. Preview (first 5):</div>';
+    html+='<div style="overflow-x:auto"><table style="font-size:11.5px"><thead><tr><th>Name</th><th>Email</th><th>Program</th><th>Batch</th><th>Total Fee</th></tr></thead><tbody>';
+    rows.slice(0,5).forEach(function(r){var ok=!!pmap[(r.program_name||'').toLowerCase()];html+='<tr><td class="tdm">'+(r.name||'<em style="color:var(--red)">missing</em>')+'</td><td style="font-size:11px">'+(r.email||'\u2014')+'</td><td>'+bdg(ok?'bb':'br',r.program_name||'?')+'</td><td>'+(r.batch||'\u2014')+'</td><td>'+fmt(parseFloat(r.total_fee)||0)+'</td></tr>';});
+    if(rows.length>5)html+='<tr><td colspan="5" style="text-align:center;color:var(--text3);padding:6px">\u2026and '+(rows.length-5)+' more</td></tr>';
+    html+='</tbody></table></div>';
+    H('IMP_PREV',html);
+  };
+  reader.readAsText(file);
+}
+async function doImport(progs){
+  var rows=window._impRows||[];if(!rows.length)return;
+  var pmap={};progs.forEach(function(p){pmap[p.name.toLowerCase()]=p.id;});
+  var ok=0,fail=0;
+  for(var i=0;i<rows.length;i++){
+    var r=rows[i];if(!r.name){fail++;continue;}
+    var res=await sb.from('students').insert({name:r.name,email:r.email||'',phone:r.phone||'',program_id:pmap[(r.program_name||'').toLowerCase()]||null,batch:r.batch||'',guardian:r.guardian||'',total_fee:parseFloat(r.total_fee)||0,paid:parseFloat(r.paid)||0,status:'active'});
+    if(res.error){fail++;}else{ok++;}
+  }
+  window._impRows=null;
+  alert(ok+' student'+(ok!==1?'s':'')+' imported'+(fail?', '+fail+' failed':'')+'. Total: '+rows.length+'.');
+  navTo('students');
+}
+
+// === SMS / EMAIL NOTIFICATIONS ===
+async function mNotifyCfg(){
+  var cfg=await getNotifCfg();
+  openModal('Notification Settings',
+    '<div class="info-box" style="margin-bottom:12px">Configure providers. Keys are saved locally in your browser only.</div>'+
+    '<div style="font-weight:600;font-size:12px;color:var(--text2);margin-bottom:6px">&#x1F4F1; SMS via Termii</div>'+
+    '<div class="frow"><label class="flb">Termii API Key</label><input class="fi" id="NC_TK" placeholder="Your Termii API key" value="'+(cfg.termii_key||'')+'"></div>'+
+    '<div class="frow"><label class="flb">Sender ID (max 11 chars)</label><input class="fi" id="NC_TS" placeholder="Atibyan" maxlength="11" value="'+(cfg.termii_sender||'Atibyan')+'"></div>'+
+    '<div style="font-weight:600;font-size:12px;color:var(--text2);margin-top:14px;margin-bottom:6px">&#x2709;&#xFE0F; Email via EmailJS</div>'+
+    '<div class="frow"><label class="flb">Public Key</label><input class="fi" id="NC_EK" placeholder="EmailJS public key" value="'+(cfg.emailjs_key||'')+'"></div>'+
+    '<div class="frow"><label class="flb">Service ID</label><input class="fi" id="NC_ES" placeholder="service_xxxxxx" value="'+(cfg.emailjs_service||'')+'"></div>'+
+    '<div class="frow"><label class="flb">Template ID</label><input class="fi" id="NC_ET" placeholder="template_xxxxxx" value="'+(cfg.emailjs_template||'')+'"></div>'+
+    '<div class="tip" style="margin-top:10px">EmailJS template variables: <strong>{{to_email}}</strong>, <strong>{{student_name}}</strong>, <strong>{{message}}</strong>. Free plan at emailjs.com (200 emails/month).</div>',
+    'Save Settings',
+    async function(){
+      var cfgData=JSON.stringify({termii_key:(G('NC_TK').value||'').trim(),termii_sender:(G('NC_TS').value||'Atibyan').trim(),emailjs_key:(G('NC_EK').value||'').trim(),emailjs_service:(G('NC_ES').value||'').trim(),emailjs_template:(G('NC_ET').value||'').trim()});
+      localStorage.setItem('_ata_notif',cfgData);
+      await sb.from('app_settings').upsert({key:'notif_config',value:cfgData},{onConflict:'key'});
+    }
+  );
+}
+async function mNotifyFees(){
+  var stu=(await sb.from('students').select('*,programs(code)')).data||[];
+  var owing=stu.filter(function(s){return(s.total_fee||0)>(s.paid||0);});
+  if(!owing.length){alert('All students have cleared their fees!');return;}
+  var cfg=await getNotifCfg();
+  var hasSMS=!!cfg.termii_key,hasEml=!!(cfg.emailjs_key&&cfg.emailjs_service&&cfg.emailjs_template);
+  var warn=(!hasSMS&&!hasEml)?'<div class="merr" style="margin-bottom:10px">No providers configured. <span style="cursor:pointer;text-decoration:underline" onclick="closeMod();setTimeout(mNotifyCfg,100)">Configure now \u2192</span></div>':'';
+  openModal('Send Fee Reminders ('+owing.length+' students)',
+    warn+
+    '<div style="display:flex;gap:14px;margin-bottom:12px">'+
+    '<label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px"><input type="checkbox" id="NT_SMS" '+(hasSMS?'checked':'disabled')+'> SMS'+(hasSMS?'':' <em style="font-size:11px;color:var(--text3)">(not configured)</em>')+'</label>'+
+    '<label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px"><input type="checkbox" id="NT_EML" '+(hasEml?'checked':'disabled')+'> Email'+(hasEml?'':' <em style="font-size:11px;color:var(--text3)">(not configured)</em>')+'</label>'+
+    '</div>'+
+    '<div class="frow"><label class="flb">Message (use {{name}} and {{balance}})</label>'+
+    '<textarea class="fi" id="NT_MSG" rows="3">Dear {{name}}, your fee balance of {{balance}} is outstanding. Kindly make payment at your earliest convenience. \u2014 Atibyan Tech Academy</textarea></div>'+
+    '<div style="font-size:11px;font-weight:600;color:var(--text2);margin:10px 0 6px">Students with Outstanding Fees</div>'+
+    '<div style="overflow-y:auto;max-height:180px;border:1px solid var(--border);border-radius:6px">'+
+    '<table><thead><tr><th style="width:30px"><input type="checkbox" id="NT_ALL" checked onchange="(function(me){document.querySelectorAll(&quot;.nchk&quot;).forEach(function(c){c.checked=me.checked;});})(this)"></th><th>Name</th><th>Balance</th><th>Phone</th><th>Email</th></tr></thead><tbody>'+
+    owing.map(function(s){return'<tr><td><input type="checkbox" class="nchk" data-n="'+s.name+'" data-p="'+(s.phone||'')+'" data-e="'+(s.email||'')+'" data-b="'+((s.total_fee||0)-(s.paid||0))+'" checked></td><td class="tdm">'+s.name+'</td><td style="color:var(--red)">'+fmt((s.total_fee||0)-(s.paid||0))+'</td><td style="font-size:11px">'+(s.phone||'\u2014')+'</td><td style="font-size:11px">'+(s.email||'\u2014')+'</td></tr>';}).join('')+
+    '</tbody></table></div>'+
+    '<div id="NTF_LOG"></div>',
+    'Send Notifications',doSendNotif
+  );
+}
+async function doSendNotif(){
+  var cfg=await getNotifCfg();
+  var useSMS=G('NT_SMS')&&G('NT_SMS').checked;
+  var useEml=G('NT_EML')&&G('NT_EML').checked;
+  var tmpl=(G('NT_MSG')&&G('NT_MSG').value)||'Dear {{name}}, your fee balance of {{balance}} is outstanding. \u2014 Atibyan Tech Academy';
+  var sel=Array.from(document.querySelectorAll('.nchk:checked'));
+  if(!sel.length){H('NTF_LOG','<div class="merr">No students selected.</div>');return;}
+  if(useEml&&cfg.emailjs_key)await ensureEJS();
+  var sent=0,fail=0;
+  H('NTF_LOG','<div style="color:var(--text2);font-size:12px;margin-top:8px">Sending to '+sel.length+' student(s)\u2026</div>');
+  for(var i=0;i<sel.length;i++){
+    var c=sel[i],name=c.dataset.n,phone=c.dataset.p,email=c.dataset.e,bal=fmt(parseFloat(c.dataset.b)||0);
+    var msg=tmpl.replace(/\{\{name\}\}/g,name).replace(/\{\{balance\}\}/g,bal);
+    if(useSMS&&phone&&cfg.termii_key){
+      try{
+        await fetch('https://api.ng.termii.com/api/sms/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({to:phone,from:cfg.termii_sender||'Atibyan',sms:msg,type:'plain',channel:'generic',api_key:cfg.termii_key})});
+        sent++;
+      }catch(e){fail++;}
+    }
+    if(useEml&&email&&cfg.emailjs_key){
+      try{
+        await window.emailjs.send(cfg.emailjs_service,cfg.emailjs_template,{to_email:email,student_name:name,message:msg},cfg.emailjs_key);
+        sent++;
+      }catch(e){fail++;}
+    }
+  }
+  H('NTF_LOG',sent?'<div class="mok" style="margin-top:8px">'+sent+' notification'+(sent!==1?'s':'')+' sent'+(fail?', '+fail+' failed':'')+'!</div>':'<div class="merr" style="margin-top:8px">Nothing sent. Check phone/email fields and provider config.</div>');
+}
+
+// START
+boot();
+</script>
+</body>
+</html>
